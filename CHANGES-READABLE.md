@@ -86,6 +86,21 @@ Disclosure and data availability: byte-identical.
 README disclosure line: byte-identical.
 ```
 
+Against the preceding readable revision (`fd5296c`), all 20 core statements,
+18 corollaries and remarks, and 63 numbered displays are unchanged. The only
+proof difference is the singlet projector identity in `thm:routes`.
+
+The table audit checked all 16 manuscript rows and the three README rows
+against the corresponding results. The Mott and dilute rows now each name the
+nearest-neighbour Hubbard-Holstein-SSH model, the torus domain and the repulsive
+parameter range. The Mott half-filling transfer is distinguished from the
+dilute transfer at a supporting chemical potential. Other rows now specify
+the Holstein witness and annealed models, the uniform and canonical domains,
+the reflection and contour settings, and the two-slice history. The annealed
+row distinguishes the strict full-ray bound from the separate limsup.
+The static dimer, monotonicity and pure bond-SSH rows retain their model and
+sector restrictions; the numerical comparisons are not promoted to proofs.
+
 ## Statement corrections
 
 The exact old and new text is shown below against `origin/main`.
@@ -270,6 +285,14 @@ rem:corridor
 
 The proof of `lem:aux` (ii) uses $r_n\le\Omega^2/\nu_n^2$ to obtain the fourth-power Matsubara sum and the stated frequency-dependent constant; $r_n\le1$ alone is insufficient. The proof of `thm:routes` isolates the highest-momentum monomial, including its $g$-dependent coefficient.
 
+The singlet projector identity in `thm:routes` (i) corrects an error present
+in both `origin/main` and the published `v1.2.0` source, not a change introduced
+by the readable revision. On the singly occupied spin sector the spin-exchange
+operator is $P_{xy}=1/2+2\mathbf S_x\cdot\mathbf S_y$. The old spin expression
+gives $-1/4$ on a triplet, whereas $T_b^2/4$ vanishes there. The corrected
+identity gives one on the singlet and zero on the triplet. Neither sector
+minimum nor the zero-gap conclusion changes.
+
 ```diff
 proof
 --- origin/main
@@ -281,6 +304,16 @@ proof
 proof
 --- origin/main
 +++ readable
+@@ -10,4 +10,5 @@
+-$\frac14T_b^2=\frac12(1-P_{xy})=\frac14-2\mathbf S_x\cdot\mathbf S_y$, twice a singlet
+-projector, and the four-site Heisenberg ring gives the same spectrum on the
+-spin-balanced subspace, which is where the value $12$ is attained a second time. On
+-the remaining invariant sectors the spectrum of $\Sigma_4$ is computed in exact
++$\frac14T_b^2=\frac12(1-P_{xy})=\frac14-\mathbf S_x\cdot\mathbf S_y$ is the singlet
++projector, where $P_{xy}=\frac12+2\mathbf S_x\cdot\mathbf S_y$ exchanges the two spins.
++The four-site Heisenberg ring gives the same spectrum on the spin-balanced subspace,
++where the value $12$ is attained a second time. On the remaining invariant sectors
++the spectrum of $\Sigma_4$ is computed in exact
 @@ -26,4 +26,10 @@
 -is $2$. Because $[P_b,P_{b'}]$ vanishes and $[P_b,X_{b'}]=-i\delta_{bb'}$, each
 -application of $\operatorname{ad}_S$ appends one momentum factor and one nested commutator
@@ -303,7 +336,7 @@ proof
 | PDF | Pages | Bytes | SHA-256 |
 | :-- | --: | --: | :-- |
 | Historical `v1.2.0` | 29 | 287,920 | `9450e22ef9d0c36c376d6000dfedd77be1d7918278c1d10c314d30c6896ab3a7` |
-| Readable `paper/main.pdf` | 34 | 342,144 | `75ac55d8d51ae90a7fe3986cdd9c7f0b177bf364d8d105bf0f0a266707f3a656` |
+| Readable `paper/main.pdf` | 34 | 342,611 | `705369f2e26f0ad521fa8bd2fec5b39cafb4de054c7307546da38d8176156ace` |
 
 The readable PDF uses a clean Git archive, Tectonic 0.17.0 and
 `SOURCE_DATE_EPOCH=1795132800`. See [BUILD.md](BUILD.md#local-readable-working-copy)

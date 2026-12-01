@@ -7,11 +7,11 @@ This paper asks whether the pair-ordering scale in electron-phonon models must f
 | Result | Conditions | Status |
 | :-- | :-- | :-- |
 | Linear-in-frequency pairing ceiling | Spinful Holstein or bond-SSH on square tori; fixed nearest-neighbour hopping $t>0$ and coupling, regular density, and $\Omega\downarrow0$ | OPEN |
-| Local first cumulant is at least $U\Omega^2/(1200\tau^3)$ | Open three-site Holstein path, $t,U>0$, $0<\Omega\le\tau\le t/4$, both endpoints at $\delta/2$ and middle at $-\delta/2+2t^2/\delta$, with $\delta=4\tau$ | PROVED; not a bound on pair decay |
-| $k_BT_{\rm pair}\le1024(\lvert t\rvert+G_b)$ | Hubbard-Holstein-SSH on square tori $L\ge4$; real $t,g,U_0,g_0,\mu$, $K>0$, $\beta,\Omega_b,\Omega_0>0$, with $G_b=g^2/K$ and $\beta(\lvert t\rvert+G_b)\le2^{-10}$. The same bound holds in thermodynamic canonical limits at interior density or balanced interior spin densities. | PROVED; constants CERTIFIED |
+| Local first cumulant is at least $U\Omega^2/(1200\tau^3)$ | Spinful Holstein on an open three-site path with hopping $-t$, site relaxation energy $U>0$, $t>0$ and $0<\Omega\le\tau\le t/4$. Both endpoints have field $\delta/2$ and the middle has $-\delta/2+2t^2/\delta$, with $\delta=4\tau$. | PROVED; not a bound on pair decay |
+| $k_BT_{\rm pair}\le1024(\lvert t\rvert+G_b)$ | Nearest-neighbour Hubbard-Holstein-SSH on square tori $L\ge4$; real $t,g,U_0,g_0,\mu$, $K>0$, $\beta,\Omega_b,\Omega_0>0$, with $G_b=g^2/K$ and $\beta(\lvert t\rvert+G_b)\le2^{-10}$. Canonical limits with $L_j\to\infty$ have $N_j/L_j^2\to n\in(0,2)$ or balanced spin sectors with $N_{j\sigma}/L_j^2\to a\in(0,1)$. | PROVED; constants CERTIFIED |
 
-**Read:** [Readable working PDF](paper/main.pdf), 34 pages, 342,144 bytes.
-SHA-256: `75ac55d8d51ae90a7fe3986cdd9c7f0b177bf364d8d105bf0f0a266707f3a656`.
+**Read:** [Readable working PDF](paper/main.pdf), 34 pages, 342,611 bytes.
+SHA-256: `705369f2e26f0ad521fa8bd2fec5b39cafb4de054c7307546da38d8176156ace`.
 The DOIs below identify the historical `v1.2.0` deposits, not this PDF.
 See [BUILD.md](BUILD.md#local-readable-working-copy) for the archive build.
 
@@ -57,6 +57,8 @@ The bounds are on the model quantities `T_pair` and `T_lin`. They are not bounds
 ### Errata to version 1.2.0
 
 The fixed-field witness uses `delta = 4 tau`. The annealed constant `248/(675 C^2)` bounds the limsup, not the full ray. The contour comparison bounds the possible trace loss from above, not below. The source partition function is zero-free; its log density is analytic, not asserted to be zero-free. The Mott-edge calculation obstructs the atomic-gap expansion, not a physical ceiling. The canonical `C_4` comparison is numerical and off-diagonal only. Bond Lang-Firsov nontermination and the diverging thermal momentum scale require nonzero bond coupling. See [Statement corrections](CHANGES-READABLE.md#statement-corrections) for the exact changes and their reasons.
+
+In the pure bond-SSH gap proof, on the singly occupied spin sector, $T_b^2/4=(1-P_{xy})/2=1/4-\mathbf S_x\cdot\mathbf S_y$ is the singlet projector. Version 1.2.0 printed an extra factor of two in the spin term and called it twice the projector. Both sector minima and the zero-gap conclusion are unchanged. See [Proof corrections](CHANGES-READABLE.md#proof-corrections).
 
 ## Records
 
