@@ -35,7 +35,7 @@ bundle.
 ## Acceptance checks (version 3 release)
 
 | Check | Method | Observed |
-|---|---|---|
+| -- | -- | -- |
 | Text extraction | `pypdf` over `main.pdf` | 29 pages, 86,169 characters |
 | Em dash | count of U+2014 in the extracted text | 0 |
 | En dash | count of U+2013 in the extracted text | 5, all inside bibliographic page and issue ranges (`118(5-6):973-996`, `95(3-4):693-717`, `4(2):511-522`) |
@@ -72,7 +72,7 @@ The deposited manuscript is the reviewed text and the reviewed build, byte for b
 with no release-metadata edit:
 
 | File | Bytes | SHA-256 |
-|---|---|---|
+| -- | --: | -- |
 | `linear-pairing-ceiling-obstructions-paper.pdf` | 287920 | `9450e22ef9d0c36c376d6000dfedd77be1d7918278c1d10c314d30c6896ab3a7` |
 
 The manuscript carries no new DOI: its title page and version note cite only the
@@ -110,9 +110,9 @@ in `CLAIMS.md`.
 
 ## Local readable working copy
 
-The tracked `paper/main.pdf` is built from a clean Git archive. It has 32 pages
-and 317,253 bytes. Its SHA-256 is
-`bf62effc491d58c7872636d021d1e552b298d535cd77f60b3e6c1e7b7dfd2b13`.
+The tracked `paper/main.pdf` is built from a clean Git archive. It has 34 pages
+and 342,144 bytes. Its SHA-256 is
+`75ac55d8d51ae90a7fe3986cdd9c7f0b177bf364d8d105bf0f0a266707f3a656`.
 The `v1.2.0` manuscript had 29 pages. Its deposit and admission pins are unchanged.
 
 From the repository root, with Tectonic 0.17.0 on `PATH`, extract a separate

@@ -1,19 +1,29 @@
 \begin{tikzpicture}[
+  font=\fontsize{9}{11}\selectfont,
   card/.style={draw,rounded corners=2pt,align=center,inner sep=5pt},
   target/.style={card,fill=violet!10,draw=violet!70!black,text width=11.8cm},
-  obstruction/.style={card,fill=orange!10,draw=orange!65!black,text width=3.55cm,minimum height=2.15cm},
-  surviving/.style={card,fill=teal!9,draw=teal!65!black,text width=5.1cm,minimum height=1.35cm},
-  scope/.style={card,fill=blue!6,draw=blue!60!black,text width=5.1cm,minimum height=1.35cm}
+  obstruction/.style={card,anchor=north,text width=3.55cm,minimum height=4.15cm,fill=orange!10,draw=orange!65!black},
+  surviving/.style={card,anchor=north,fill=teal!9,draw=teal!65!black,text width=5.65cm,minimum height=1.9cm},
+  scope/.style={card,anchor=north,fill=blue!6,draw=blue!60!black,text width=5.65cm,minimum height=1.9cm}
 ]
-\node[target] (goal) at (0,0) {Does the pair-decay scale fall linearly\\with phonon frequency as $\Omega\downarrow0$? \textbf{OPEN}};
-\node[obstruction] (fixed) at (-4,-2.0) {\textbf{Fixed fields}\\A local coefficient\\diverges at fixed\\$\tau/\Omega$.};
-\node[obstruction] (annealed) at (0,-2.0) {\textbf{Annealed fields}\\One coefficient stays\\bounded; the tested\\reflection kernels fail.};
-\node[obstruction] (determinant) at (4,-2.0) {\textbf{Determinant}\\Positivity gives no\\uniform bound on\\the propagator.};
+\node[target] (goal) at (0,0) {Does the pair-decay scale fall linearly\\with phonon frequency as $\Omega{\downarrow}0$? \textbf{OPEN}};
+\node[obstruction] (fixed) at (-4,-1.3) {\textbf{Fixed field}\par
+The first local coefficient diverges on the tuned three-site Holstein profile
+along $\tau=C\Omega$, $C\ge1$, at fixed $t,U>0$.};
+\node[obstruction] (annealed) at (0,-1.3) {\textbf{Annealed fields}\par
+The first coefficient is bounded on square tori ($L\ge4$) when
+$0<\kappa\le U/4$, $0\le t\le\kappa/64$, and $\sqrt{252}\,\Omega\le\tau\le U/64$.
+Negative tests: direct dimer, particle-hole ring. Positive control: particle-hole dimer.};
+\node[obstruction] (determinant) at (4,-1.3) {\textbf{Positive determinant}\par
+Positivity alone cannot bound the propagator uniformly over single histories.
+The example does not rule out an annealed estimate.};
 \begin{pgfonlayer}{background}
 \draw[->,gray!70] (goal.south) to (fixed.north);
 \draw[->,gray!70] (goal.south) to (annealed.north);
 \draw[->,gray!70] (goal.south) to (determinant.north);
 \end{pgfonlayer}
-\node[scope] (scope) at (-2.9,-4.4) {These results limit specific proof methods. They do not refute the linear ceiling.};
-\node[surviving] (ceiling) at (2.9,-4.4) {A weaker ceiling survives:\\$k_BT_{\rm pair}\le1024(|t|+G_b)$.\\It does not shrink with $\Omega$.};
+\node[scope] at ([xshift=-3.1cm,yshift=-3mm]annealed.south) {These results limit specific proof methods. They do not refute the linear ceiling.};
+\node[surviving] at ([xshift=3.1cm,yshift=-3mm]annealed.south) {\textbf{Hubbard-Holstein-SSH}\par
+If $\beta(|t|+G_b)\le2^{-10}$, the frequency-uniform ceiling is
+$k_BT_{\rm pair}\le1024(|t|+G_b)$.};
 \end{tikzpicture}

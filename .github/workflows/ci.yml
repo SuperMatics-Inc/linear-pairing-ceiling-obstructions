@@ -132,7 +132,7 @@ jobs:
         run: |
           set -euo pipefail
           tectonic --keep-logs main.tex
-          if grep -niE 'Overfull|Underfull|badness 10000|Reference.*undefined|Citation.*undefined|There were undefined' main.log; then exit 1; fi
+          if grep -niE 'Overfull|Underfull|badness 10000|undefined' main.log; then exit 1; fi
           test -s main.pdf
           sha256sum main.pdf
           pdfinfo -url main.pdf > urls.txt

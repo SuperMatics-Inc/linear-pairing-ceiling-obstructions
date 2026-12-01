@@ -2,7 +2,7 @@
 
 ## Reading order
 
-- The Overview opens with the question, the distinction between a method obstruction and a counterexample, and the weaker ceiling that survives. The results table pairs each result with its parameter window, status and source.
+- The Overview leads with the question, the method-versus-physics distinction, and the weaker ceiling. Table 1 gives the headline results; the detailed tables sit with their respective results in Appendices C through E.
 - Sections 3 and 4 retain the three-site witness, the frequency-uniform grand-canonical result and its canonical consequence, with short proof sketches. The text then states the limitations and open problems.
 - Appendices A through E contain the model definitions, the torus embedding and fixed-field setup, annealed bounds and reflection tests, determinant examples, strong-coupling bounds, and pure bond-SSH results. Appendix F (`paper/proofs.tex`) collects auxiliary statements, certificates and detailed proofs. The original labels remain available.
 - Figure 1 (`paper/figures/route-map.tex`) maps the methods and their limits from `paper/main.tex`. The README image is exported from the same TikZ with `paper/figures/render_readme_figure.py`.
@@ -39,7 +39,13 @@ def blocks(source, kinds, locations=False):
     return found if locations else Counter(x[0] for x in found)
 
 
-for title, kinds in [('Statements', 'theorem|lemma|proposition|corollary|definition|remark|conjecture'), ('Proofs', 'proof'), ('Numbered displays', r'equation|align|gather|multline')]:
+groups = [
+    ('Core statements', 'theorem|lemma|proposition|definition'),
+    ('Corollaries and remarks', 'corollary|remark'),
+    ('Proofs', 'proof'),
+    ('Numbered displays', 'equation|align|gather|multline'),
+]
+for title, kinds in groups:
     a, b = blocks(old, kinds), blocks(new, kinds)
     print(f'{title}: {sum((a & b).values())}/{sum(a.values())} unchanged; {sum(b.values())} current.')
     removed = a - b
@@ -60,66 +66,47 @@ assert not missing
 pattern = br'\\section\*\{Acknowledgments and disclosures\}.*?(?=\n\s*\\(?:bibliographystyle|input)\{)'
 assert re.search(pattern, old, re.S)[0] == re.search(pattern, main, re.S)[0]
 print('Disclosure and data availability: byte-identical.')
+needle = b'This preprint has not been peer reviewed.'
+old_readme = subprocess.check_output(['git', '-C', str(root), 'show', 'origin/main:README.md'])
+readme_line = lambda s: [line for line in s.splitlines(keepends=True) if needle in line]
+assert readme_line(old_readme) == readme_line((root / 'README.md').read_bytes()) != []
+print('README disclosure line: byte-identical.')
 PY
 ```
 
 Observed summary:
 
 ```text
-Statements: 27/38 unchanged; 38 current.
+Core statements: 15/20 unchanged; 20 current.
+Corollaries and remarks: 12/18 unchanged; 18 current.
 Proofs: 17/19 unchanged; 19 current.
 Numbered displays: 63/63 unchanged; 63 current.
 Missing original labels: []
 Disclosure and data availability: byte-identical.
+README disclosure line: byte-identical.
 ```
 
-### Why the unmatched blocks changed
+## Statement corrections
 
-- Static-reference remark and `rem:class`: use explicit pointers after moving the auxiliary lemma and witness out of their original order. The old informal description of the witness profile adds no hypothesis and is omitted.
-- `thm:witness`: the tuned field spacing is a hypothesis of the lower bound; the field definition itself still permits arbitrary positive spacing.
-- `rem:nottceil`: the finite-ray bound is $8348/(675C^2)$; $248/(675C^2)$ is only a limsup bound. Both statements are at $\kappa=U/4$, $0\le t\le U/256$, $C\ge\sqrt{252}$ and $\Omega\le U/(64C)$.
-- `rem:contour`: a trace comparison supplies an upper bound on a possible norm loss, not a lower bound on how much the actual trace changes.
-- `rem:corridor`: the two parameter regimes need not be disjoint; a first-coefficient bound does not establish decay anywhere beyond the proved ceilings.
-- `thm:gc`: zero-freeness is a property of the source partition function on the given disk. The log density is analytic there and can vanish. The real-source estimate is unchanged.
-- `thm:min-rep` (iv): the single-bond calculation at the Mott edge refutes a small-activity estimate for the atomic-gap expansion, not a physical ceiling.
-- `prop:nonmonotone`: the grand-canonical dimer and numerical canonical comparison concern different observables. No canonical susceptibility refutation is claimed; see [`records/uniform-ssh/AMENDMENT.md`](records/uniform-ssh/AMENDMENT.md).
-- `thm:routes` (ii) and its closing remark: a nonzero term from one repeated adjacent bond is enough for nontermination. Arbitrary nested walks need not be nonzero. The nontermination and divergent momentum scale require $g\ne0$; the adjacent-bond commutator norm itself does not. The proof identifies the unique leading coordinate-momentum coefficient.
-- Proof of `lem:aux` (ii): the $\nu_n^{-4}$ sum requires the $\Omega^2/\nu_n^2$ upper bound on $r_n$; using $r_n\le1$ alone does not give the stated frequency-dependent constant.
-- The separate remark after the surviving ceiling changes `Section~\ref{sec:survives}` to `Appendix~\ref{sec:survives}` and otherwise matches after whitespace normalization.
+The exact old and new text is shown below against `origin/main`.
 
-Exact line changes for the unmatched blocks (`-` original, `+` readable):
+- `thm:witness`: the proof chooses $\delta=4\tau$ to bound the Fermi factor and obtains the coefficient $1/1200$ for that profile. The field definition itself still allows arbitrary positive spacing.
+- `rem:nottceil`: the finite-ray bound from `eq:annealed4` is $8348/(675C^2)$; the exponentially small remainder in the sharper estimate vanishes in the limit, giving $248/(675C^2)$ only for the limsup. Both statements are at $\kappa=U/4$, $0\le t\le U/256$, $C\ge\sqrt{252}$ and $\Omega\le U/(64C)$.
+- `rem:contour`: the trace comparison supplies an upper bound on a possible trace loss. A perimeter lower bound makes the upper bound grow but cannot give a lower bound on the actual loss.
+- `thm:gc`: the convergent source expansion gives a holomorphic logarithm of the normalized partition function and thus a zero-free partition function on the disk. The log density is analytic there, not necessarily nonzero. The real-source estimate is unchanged.
+- `thm:min-rep` (iv): at $\beta t=3$, the single-bond activity is at least $(\cosh(3)-1)/4>2$ for all $U_{\rm eff}>0$ as $\beta t^2/U_{\rm eff}\to0$. This defeats the single-bond small-activity estimate for the atomic-gap expansion, not a physical ceiling.
+- `prop:nonmonotone`: the certified grand-canonical dimer comparisons depend on the observable and the chemical-potential convention. The canonical calculation evaluates just the off-diagonal correlator on $C_4$, numerically, not the susceptibility; see [the record amendment](records/uniform-ssh/AMENDMENT.md).
+- `thm:routes` (ii) and its closing remark: the commutator norm is independent of $g$. The coefficient of $P_b^kX_{b'}$ is $g(-ig/K)^k\operatorname{ad}_{T_b}^k(T_{b'})$, nonzero for adjacent bonds and $g\ne0$. That repeated-bond term suffices; general nested walks need not be nonzero. The thermal momentum scale likewise diverges only for $g\ne0$.
+
+Exact line changes (`-` original, `+` readable):
 
 ```diff
-remark
---- origin/main
-+++ readable
-@@ -2,6 +2,5 @@
--The static reference is therefore not where the difficulty lies: item (iii) gives
--uniform exponential decay of the static pair correlator at every fixed positive
--temperature and for every real field, so any annealed average over static fields
--inherits it. Bounds (i) and (ii) also show that the exact first cumulant is always of
--order at most $U\Omega^2\beta^3/48$; the next theorem shows that this worst-case
--order is attained, at fixed hopping, for a field profile that is not exotic.
-+Lemma~\ref{lem:aux}(iii) gives uniform exponential decay of the static pair
-+correlator at every fixed positive temperature and for every real field, so any
-+annealed average over static fields inherits it. Parts (i) and (ii) also bound
-+the exact first cumulant by $U\Omega^2\beta^3/48$; Theorem~\ref{thm:witness} shows
-+that this worst-case order is attained at fixed hopping.
-
 thm:witness
 --- origin/main
 +++ readable
 @@ -10 +10 @@
 -For every $t,U>0$ and every $0<\Omega\le\tau\le t/4$,
 +For every $t,U>0$ and every $0<\Omega\le\tau\le t/4$, with $\delta=4\tau$,
-
-rem:class
---- origin/main
-+++ readable
-@@ -3 +3,2 @@
--The three results above block the following explicitly described class of arguments:
-+Theorems~\ref{thm:witness} and~\ref{thm:torus} and Corollary~\ref{cor:scale}
-+block the following explicitly described class of arguments:
 
 rem:nottceil
 --- origin/main
@@ -157,34 +144,6 @@ rem:contour
 +rate $\gamma$ exceeding the perimeter contribution. The synthesis is that cutting
 +the boundary introduces this norm-comparison loss, while keeping the boundary
 +leaves the determinant zeros to be controlled.
-
-rem:corridor
---- origin/main
-+++ readable
-@@ -5,12 +5,11 @@
--The corridor requires $t\le U/256$ and $\tau\le U/64$, so it is the strong-coupling
--corner. In that same corner the frequency-uniform results of
--Section~\ref{sec:survives} and of \cite{stage6} already cover every temperature at or
--above $\min(2^{10}t,\,2^{27}t^2/U)$, which by the proposition is at most $2^{10}t$, a
--fixed multiple of the hopping. Any ceiling proportional to $\Omega$ at fixed $t$ must
--therefore come from the adiabatic window $\tau\ll t$, and inside the corridor the
--frequency at the linear scale is at most $\Omega\le\tau\le U/64$.
--The corridor thus does not reach the window in which a linear ceiling is open unless a
--defect-suppression mechanism is found that does not require a static gap uniform in
--temperature. This paragraph is a synthesis of the arithmetic above with the cited
--ceilings, not an additional theorem, and no statement here excludes the annealed
--route.
-+The corridor requires $t\le U/256$ and $\tau\le U/64$, so it is in the strong-coupling
-+corner. In that corner the frequency-uniform results of
-+Appendix~\ref{sec:survives} and of \cite{stage6} cover temperatures at or
-+above $\min(2^{10}t,\,2^{27}t^2/U)$, which by the proposition is at most $2^{10}t$.
-+This threshold is independent of $\Omega$ at fixed $t,U$; a ceiling proportional
-+to $\Omega$ would need control in the adiabatic window $\tau\ll t$ as well.
-+On an admissible ray one has $\Omega\le\tau\le U/64$, so the corridor and the
-+frequency-uniform regime need not coincide. What is missing is an estimate that
-+promotes the first coefficient to spatial decay there. This is a synthesis of the
-+arithmetic with the cited ceilings, not an additional theorem or an exclusion of
-+the annealed route.
 
 thm:gc
 --- origin/main
@@ -247,7 +206,71 @@ remark
 +Item (ii) says that at $g\ne0$ a bond Lang-Firsov transformation is not a finite-order
 +device for Peierls coupling, in contrast with the site coupling of \eqref{eq:H} where the transformation acts diagonally. Item (iii) is a statement about what a condition on
 
-Proof exceptions:
+```
+
+## Scope, restatements and notation
+
+The static-reference remark and `rem:class` use explicit pointers after the auxiliary lemma and witness move. The old informal description of the witness profile adds no hypothesis. The corridor restatement separates proved inequalities from the heuristic comparison of overlapping parameter regimes; bounding the first coefficient does not produce pair decay. A separate remark after the surviving ceiling changes `Section~\ref{sec:survives}` to `Appendix~\ref{sec:survives}`, which the audit normalizes. The local symbols used in the results table are defined before use; the monodromy $U$ in the determinant example is not the Holstein relaxation energy.
+
+```diff
+remark
+--- origin/main
++++ readable
+@@ -2,6 +2,5 @@
+-The static reference is therefore not where the difficulty lies: item (iii) gives
+-uniform exponential decay of the static pair correlator at every fixed positive
+-temperature and for every real field, so any annealed average over static fields
+-inherits it. Bounds (i) and (ii) also show that the exact first cumulant is always of
+-order at most $U\Omega^2\beta^3/48$; the next theorem shows that this worst-case
+-order is attained, at fixed hopping, for a field profile that is not exotic.
++Lemma~\ref{lem:aux}(iii) gives uniform exponential decay of the static pair
++correlator at every fixed positive temperature and for every real field, so any
++annealed average over static fields inherits it. Parts (i) and (ii) also bound
++the exact first cumulant by $U\Omega^2\beta^3/48$; Theorem~\ref{thm:witness} shows
++that this worst-case order is attained at fixed hopping.
+
+rem:class
+--- origin/main
++++ readable
+@@ -3 +3,2 @@
+-The three results above block the following explicitly described class of arguments:
++Theorems~\ref{thm:witness} and~\ref{thm:torus} and Corollary~\ref{cor:scale}
++block the following explicitly described class of arguments:
+
+rem:corridor
+--- origin/main
++++ readable
+@@ -5,12 +5,11 @@
+-The corridor requires $t\le U/256$ and $\tau\le U/64$, so it is the strong-coupling
+-corner. In that same corner the frequency-uniform results of
+-Section~\ref{sec:survives} and of \cite{stage6} already cover every temperature at or
+-above $\min(2^{10}t,\,2^{27}t^2/U)$, which by the proposition is at most $2^{10}t$, a
+-fixed multiple of the hopping. Any ceiling proportional to $\Omega$ at fixed $t$ must
+-therefore come from the adiabatic window $\tau\ll t$, and inside the corridor the
+-frequency at the linear scale is at most $\Omega\le\tau\le U/64$.
+-The corridor thus does not reach the window in which a linear ceiling is open unless a
+-defect-suppression mechanism is found that does not require a static gap uniform in
+-temperature. This paragraph is a synthesis of the arithmetic above with the cited
+-ceilings, not an additional theorem, and no statement here excludes the annealed
+-route.
++The corridor requires $t\le U/256$ and $\tau\le U/64$, so it is in the strong-coupling
++corner. In that corner the frequency-uniform results of
++Appendix~\ref{sec:survives} and of \cite{stage6} cover temperatures at or
++above $\min(2^{10}t,\,2^{27}t^2/U)$, which by the proposition is at most $2^{10}t$.
++This threshold is independent of $\Omega$ at fixed $t,U$; a ceiling proportional
++to $\Omega$ would need control in the adiabatic window $\tau\ll t$ as well.
++On an admissible ray one has $\Omega\le\tau\le U/64$, so the corridor and the
++frequency-uniform regime need not coincide. What is missing is an estimate that
++promotes the first coefficient to spatial decay there. This is a synthesis of the
++arithmetic with the cited ceilings, not an additional theorem or an exclusion of
++the annealed route.
+```
+
+## Proof corrections
+
+The proof of `lem:aux` (ii) uses $r_n\le\Omega^2/\nu_n^2$ to obtain the fourth-power Matsubara sum and the stated frequency-dependent constant; $r_n\le1$ alone is insufficient. The proof of `thm:routes` isolates the highest-momentum monomial, including its $g$-dependent coefficient.
+
+```diff
 proof
 --- origin/main
 +++ readable
@@ -280,7 +303,7 @@ proof
 | PDF | Pages | Bytes | SHA-256 |
 | :-- | --: | --: | :-- |
 | Historical `v1.2.0` | 29 | 287,920 | `9450e22ef9d0c36c376d6000dfedd77be1d7918278c1d10c314d30c6896ab3a7` |
-| Readable `paper/main.pdf` | 32 | 317,253 | `bf62effc491d58c7872636d021d1e552b298d535cd77f60b3e6c1e7b7dfd2b13` |
+| Readable `paper/main.pdf` | 34 | 342,144 | `75ac55d8d51ae90a7fe3986cdd9c7f0b177bf364d8d105bf0f0a266707f3a656` |
 
 The readable PDF uses a clean Git archive, Tectonic 0.17.0 and
 `SOURCE_DATE_EPOCH=1795132800`. See [BUILD.md](BUILD.md#local-readable-working-copy)
