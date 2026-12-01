@@ -8,6 +8,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -15,10 +17,15 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum -c MANIFEST.sha256
-          sha256sum -c ADMITTED.sha256
-          test "$(wc -l < MANIFEST.sha256)" = "$(wc -l < ADMITTED.sha256)"
-          total=$(find . -type f -not -path './.git/*' | wc -l)
-          test $((total - 2)) -eq "$(wc -l < MANIFEST.sha256)"
+          diff -u <(git ls-files | grep -vxF MANIFEST.sha256 | LC_ALL=C sort) \
+            <(cut -c67- MANIFEST.sha256 | LC_ALL=C sort)
+          # Admission pins identify the deposited release, not the current tree.
+          admitted_commit=860b96ab4fb640014db6660c47e0c01c23c6011f
+          admitted_dir=$(mktemp -d)
+          trap 'rm -rf "$admitted_dir"' EXIT
+          git archive "$admitted_commit" | tar -xf - -C "$admitted_dir"
+          cmp ADMITTED.sha256 "$admitted_dir/ADMITTED.sha256"
+          (cd "$admitted_dir" && sha256sum -c ADMITTED.sha256)
           # No review-cycle file ships in the tree; reviews belong to the version
           # history of the repository, not to the released bytes.
           if find . -path ./.git -prune -o -type f -print \
@@ -101,9 +108,7 @@ jobs:
       - name: Public prose safeguards
         run: |
           set -euo pipefail
-          # Only em dashes are banned. En dashes in bibliographic page and issue
-          # ranges are reviewed typography and are allowed.
-          prose='paper/main.tex README.md BUILD.md CLAIMS.md CITATION.cff'
+          prose='paper/main.tex paper/proofs.tex paper/figures/route-map.tex paper/figures/cumulant-ray.tex README.md BUILD.md CHANGES-READABLE.md CLAIMS.md CITATION.cff'
           if grep -nF '—' $prose; then exit 1; fi
           if grep -nE '\b(BARRIERS2|ADIABATIC|PURESSH|STATIC-MODE|LINEAR-FRESH|SSHBOUND3|EXTHOL|HUBHOL|UNIV-GLUE|MASSIVE)[[:alnum:]_-]*|ceiling-20261118|D:/|C:/|\bMac\b|\blane\b|\bscratch\b|reserved DOI|awaits review' $prose; then exit 1; fi
           grep -qF 'This preprint has not been peer reviewed.' paper/main.tex
@@ -127,17 +132,18 @@ jobs:
         run: |
           set -euo pipefail
           tectonic --keep-logs main.tex
-          if grep -nE 'Overfull|Underfull|Undefined|Citation.*undefined|There were undefined' main.log; then exit 1; fi
+          if grep -niE 'Overfull|Underfull|badness 10000|Reference.*undefined|Citation.*undefined|There were undefined' main.log; then exit 1; fi
           test -s main.pdf
           sha256sum main.pdf
           pdfinfo -url main.pdf > urls.txt
           grep -qF 'https://orcid.org/0000-0001-5839-5197' urls.txt
-          pdftotext main.pdf main.txt
-          # Only em dashes are banned; en dashes in bibliographic ranges are allowed.
-          if grep -nF '—' main.txt; then exit 1; fi
+          pdftotext -enc UTF-8 main.pdf main.txt
+          if grep -nE '[—–]' main.txt; then exit 1; fi
+          if grep -nF '??' main.txt; then exit 1; fi
           if grep -nE '\b(BARRIERS2|ADIABATIC|PURESSH|STATIC-MODE|LINEAR-FRESH|SSHBOUND3|EXTHOL|HUBHOL|UNIV-GLUE|MASSIVE)[[:alnum:]_-]*|ceiling-20261118|D:/|C:/t|\bMac\b|\blane\b|reserved DOI|awaits review' main.txt; then exit 1; fi
-          tr -s '[:space:]' ' ' < main.txt | grep -qF 'This preprint has not been peer reviewed.'
-          tr -s '[:space:]' ' ' < main.txt | grep -qF 'separate AI agents performed the independent reviews.'
+          tr -s '[:space:]' ' ' < main.txt > normalized.txt
+          grep -qF 'This preprint has not been peer reviewed.' normalized.txt
+          grep -qF 'separate AI agents performed the independent reviews.' normalized.txt
       - uses: actions/upload-artifact@v4
         with:
           name: linear-pairing-ceiling-obstructions-paper
@@ -145,6 +151,9 @@ jobs:
             paper/main.pdf
             paper/main.log
             paper/main.tex
+            paper/proofs.tex
+            paper/figures/route-map.tex
+            paper/figures/cumulant-ray.tex
             paper/refs.bib
             paper/urls.txt
           if-no-files-found: error

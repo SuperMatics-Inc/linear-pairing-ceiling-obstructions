@@ -1,0 +1,754 @@
+\section{Supporting results and proofs}
+\label{app:proofs}
+
+\subsection{Auxiliary statements and certificates}
+\begin{lemma}[Exact first coefficient, no truncation]
+\label{lem:first}
+For every finite volume, every real static field $W$, every $t,\beta,\Omega>0$ and
+every site $x$,
+\begin{equation}
+a_x(W)=2U\sum_{n\ge1}r_n\sum_{a,b}p_a(x)p_b(x)\,
+\frac{\bigl[f(e_a)-f(e_b)\bigr](e_b-e_a)}
+{\nu_n^2+(e_b-e_a)^2},
+\label{eq:first}
+\end{equation}
+where $h_W\psi_a=e_a\psi_a$, $p_a(x)=|\psi_a(x)|^2$, the sum over $(a,b)$ is over
+ordered eigenstate pairs, and $f(e)=(1+e^{\beta e})^{-1}$. Every summand in
+\eqref{eq:first} is nonnegative and diagonal pairs contribute zero.
+\end{lemma}
+\begin{proof}
+Expand the exponential in \eqref{eq:RW} to second order in $\sqrt{s}$ and apply
+Gaussian Wick, which is legitimate at finite volume because $\int|v|$ has Gaussian
+exponential moments and the electronic traces are finite dimensional. The
+second-order term of $R_W$ is
+\begin{equation}
+\frac12\sum_x\int_0^\beta\!\!\int_0^\beta du\,du'\,
+D_{\mathrm{dyn}}(u-u')\bigl\langle T\,n_x(u)n_x(u')\bigr\rangle_W .
+\label{eq:second}
+\end{equation}
+The disconnected part $\langle n_x\rangle\langle n_x\rangle$ is independent of both
+times and vanishes because $D_{\mathrm{dyn}}$ has zero integral. The two spin sectors
+are independent, so cross-spin connected terms vanish and the two same-spin terms
+cancel the prefactor $1/2$. For one spin, the connected density correlation in the
+static reference is
+\begin{equation}
+K_x(u)=\sum_{a,b}p_a(x)p_b(x)f(e_a)\bigl[1-f(e_b)\bigr]e^{u(e_a-e_b)},\qquad
+0<u<\beta .
+\label{eq:Kx}
+\end{equation}
+Its spectral representation
+$\chi_x(i\nu)=\sum_{a,b}p_ap_b[f(e_a)-f(e_b)](e_b-e_a)/[\nu^2+(e_b-e_a)^2]$ follows
+by direct time integration and by pairing $(a,b)$ with $(b,a)$; at nonzero integer
+frequencies $\int_0^\beta e^{i\nu(u-u')}du\,du'$ collapses the double time integral
+onto $\beta\delta_{\nu_k,\nu_m}$, which cancels the $\beta^{-1}$ in \eqref{eq:cov} and
+leaves the factor $U$. Summing over both signs of the bosonic frequency, using
+$\chi_x(i\nu)=\chi_x(-i\nu)$, gives \eqref{eq:first}. Positivity is the statement
+that $f$ is decreasing: for $e_a<e_b$ the numerator
+$[f(e_a)-f(e_b)](e_b-e_a)$ is a positive square divided by a positive difference, and
+for equal energies it vanishes.
+\end{proof}
+\begin{lemma}[Auxiliary bounds]
+\label{lem:aux}
+Set $q(a)=\sum_{n\ne0}a^2/[(2\pi n)^2+a^2]$ and let $d_x$ be the degree of $x$ in
+$\Lambda_L$. Then for every real $W$ and every $\Omega>0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item $q(a)\le a^2/12$, $\chi_x(i\nu)\le\beta/4$, and
+$a_x(W)\le U\Omega^2\beta^3/48$;
+\item $\sum_{a,b}p_a(x)p_b(x)(e_b-e_a)^2=2t^2d_x$ and
+$a_x(W)\le d_xt^2U\Omega^2\beta^5/1440$;
+\item for distinct $x,y$ and $\alpha=(1+16\beta t)^{-1}$,
+$\bigl|\langle\Delta_x^\dagger\Delta_y\rangle_W\bigr|
+\le(25/16)e^{-2\alpha\,d(x,y)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Since $a^2/[(2\pi n)^2+a^2]\le a^2/(4\pi^2n^2)$ and $\sum_{n\ne0}n^{-2}=\pi^2/3$,
+we get $q(a)\le a^2/12$. For the second claim, write $z=e_b-e_a$ and use the mean
+value theorem, $(f(e_a)-f(e_b))/(e_b-e_a)=-f'(\xi)\le\beta/4$ together with
+$z^2/(\nu^2+z^2)\le1$ and $\sum_{a,b}p_ap_b=1$. Then
+$a_x\le(\beta U/4)q(\beta\Omega)\le U\Omega^2\beta^3/48$.
+
+(ii) The spectral variance identity holds because the left side is the variance of
+$h_W$ in the site state $|x\rangle$: it equals
+$2[(h_W^2)_{xx}-(h_W)_{xx}^2]=2\sum_{y}|(h_W)_{xy}|^2=2t^2d_x$. Since
+$z^2/(\nu^2+z^2)\le z^2/\nu^2$, we get $\chi_x(i\nu)\le\beta d_xt^2/(2\nu^2)$, and
+$\sum_{n\ne0}\nu_n^{-4}=\beta^4/720$ together with $r_n\le\Omega^2/\nu_n^2$ gives the bound.
+
+(iii) Conjugate the hopping by the diagonal multiplication operator
+$\exp(\alpha\,d(\,\cdot\,,\text{anchor}))$. The conjugated hopping differs from $h_W$
+by a perturbation $P$ with Schur norm at most $4t(e^{\alpha}-1)\le8t\alpha\le
+1/(2\beta)$. At each fermionic frequency $\omega_k=(2k+1)\pi/\beta$ the unweighted
+inverse of $i\omega_k-h_W$ has norm at most $1/|\omega_k|$ by the spectral theorem,
+and the difference of the two inverses is at most $2\|P\|/|\omega_k|^2$, so the
+difference series converges absolutely because the identity jumps cancel. With
+$\sum_k\omega_k^{-2}=\beta^2/4$ the static slice norm after conjugation is at most
+$1+\beta\|P\|/2\le5/4$, and Wick factorisation of the static pair correlator,
+$\langle\Delta_x^\dagger\Delta_y\rangle_W=f(h_W)_{xy}^2$, gives
+\eqref{eq:clustering} with the stated constant after undoing the conjugation.
+\end{proof}
+\begin{corollary}
+\label{cor:scale}
+Under the hypotheses of Theorem~\ref{thm:torus}, the exact first local coefficient at
+the endpoint satisfies
+\begin{equation}
+a_{(0,0)}(W_B)\ \ge\ \frac{U}{2400\,C^3\,\Omega}
+\qquad\text{whenever}\qquad \tau=C\,\Omega,\quad C\ge1,\quad \Omega\le t/(4C).
+\label{eq:linear}
+\end{equation}
+In particular it diverges as $\Omega\downarrow0$ at every fixed $C$, while
+Lemma~\ref{lem:aux}(i) shows it is never larger than $U\Omega^2\beta^3/48$, so the
+witness attains the worst-case order to within a factor $50$.
+\end{corollary}
+\begin{proof}
+Substitute $\tau=C\Omega$ in \eqref{eq:torus}. The upper comparison is
+Lemma~\ref{lem:aux}(i) evaluated at the same parameters.
+\end{proof}
+\begin{lemma}[Annealed rarity of near-Fermi sites]
+\label{lem:rarity}
+Let $\Lambda=(\mathbb{Z}/L\mathbb{Z})^2$ be a square torus with $L\ge4$, which has maximum degree
+four, let $0<\kappa\le U/4$, $0\le t\le\kappa/64$, $\sqrt{252}\,\Omega\le\tau\le U/64$,
+and let $\mu\in\R$ be arbitrary. Then for every finite set $B\subset\Lambda$, uniformly in
+the volume,
+\begin{equation}
+P_s\bigl(B\subset D_\kappa(b_0)\bigr)\le\exp\!\left(-\frac{U|B|}{48\tau}\right).
+\label{eq:rarity}
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the centered insertion bound of \cite{limits} with no electronic insertions
+and with an empty envelope support. In the notation of that theorem, take $B'=\varnothing$
+and no operators, so the envelope weight is identically one and $K_O=1$, and take the
+stated gap and hopping hypotheses. The theorem then bounds the joint probability of
+$E_B$ in the full annealed state by $\exp(-\lambda|B|/48)$ with $\lambda=\beta U$.
+The frequency-window hypothesis $\beta\Omega\le1/\sqrt{252}$ of that statement is
+kept here, so the estimate is quoted exactly in the form in which it is proved.
+\end{proof}
+\begin{lemma}[Gapped local cumulant]
+\label{lem:gapped}
+Let $g_0>0$ and suppose that every eigenvalue $e_a$ of $h_W$ satisfies $|e_a|\ge g_0$.
+Then for every $\nu_n\ne0$
+\begin{equation}
+0\le\chi_x(i\nu_n)\le\frac{1}{2g_0},\qquad
+0\le a_x(W)\le\frac{U\Omega^2}{24\tau^2g_0}.
+\label{eq:gapped}
+\end{equation}
+More generally, let $\Lambda$ have maximum degree at most four and let
+$R\ge0$; suppose $|W_y|\ge\kappa$ for all $y$ with $d(x,y)\le R$ and $4t\le\kappa/16$,
+and let $h_0$ be $h_W$ with the hopping across the sphere $d(x,\cdot)=R$ removed. Then
+$h_0$ has a gap at least $\kappa-4t$ on the ball, and
+\begin{equation}
+\bigl|R_W(i\omega_k)_{xx}-R_0(i\omega_k)_{xx}\bigr|
+\le\frac{1}{|\omega_k|}\frac{(4t/\kappa)^{2R+2}}{(1-4t/\kappa)^2},
+\label{eq:leak}
+\end{equation}
+hence, with $R(\tau,\kappa)=\max\bigl(0,\lceil\log(\kappa/\tau)/\log16\rceil-1\bigr)$,
+\begin{equation}
+0\le a_x(W)\le\frac{U\Omega^2}{24\tau^2}\left[\frac{1}{\kappa-4t}
++\frac{1}{\tau}\frac{(4t/\kappa)^{2R+2}}{(1-4t/\kappa)^2}\right]
+\le\frac{62}{675}\,\frac{U\Omega^2}{\tau^2\kappa}.
+\label{eq:buffer}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every summand of \eqref{eq:first} is bounded by
+$|\chi|$-type quotients: for $e_a\ne e_b$ and $\nu_n\ne0$,
+\begin{equation}
+Q(e_a,e_b;\nu_n)=\frac{[f(e_a)-f(e_b)](e_b-e_a)}{\nu_n^2+(e_b-e_a)^2}
+\le\frac{|f(e_a)-f(e_b)|}{|e_b-e_a|}.
+\label{eq:quot}
+\end{equation}
+If $e_ae_b<0$ then $|e_b-e_a|\ge2g_0$ and $|f(e_a)-f(e_b)|\le1$, so
+$Q\le1/(2g_0)$. If $e_ae_b>0$, the mean value theorem gives $|f'(\xi)|$ at some
+$\xi$ between them with $|\xi|\ge g_0$, and since
+$\cosh^2u>1+u^2\ge2u$ for $u>0$,
+\[
+|f'(\xi)|=\frac{\beta}{4\cosh^2(\beta\xi/2)}
+\le\frac{\beta}{4\cosh^2(\beta g_0/2)}<\frac{\beta}{2\beta g_0}=\frac{1}{2g_0}.
+\]
+Summing \eqref{eq:quot} with weights $p_a(x)p_b(x)$, whose total mass is one, gives
+$0\le\chi_x(i\nu_n)<1/(2g_0)$, and
+$2U\sum_{n\ge1}r_n<2U\Omega^2\sum_{n\ge1}\nu_n^{-2}=U\Omega^2/(12\tau^2)$ with
+$\sum_{n\ge1}\nu_n^{-2}=1/(24\tau^2)$ gives the second claim after dividing by
+$2g_0$.
+
+For the ball estimate, Gershgorin's theorem on the ball gives every eigenvalue of the
+block at least $\kappa-4t$ in modulus, and the block-diagonal resolvent $R_0$
+satisfies $(R_0T_\partial R_0)_{xx}=0$ because $x$ is at distance $R$ from the
+boundary sphere and $R_0$ is block diagonal. Two applications of the second resolvent
+identity give $R_W-R_0=R_0T_\partial R_0+R_0T_\partial R_WT_\partial R_0$, so at the
+diagonal entry
+\[
+R_W(i\omega_k)_{xx}-R_0(i\omega_k)_{xx}
+=\bigl(R_0P_{\partial}T_\partial R_WT_\partial P_{\partial}R_0\bigr)_{xx},
+\]
+with each $T_\partial$ moving a particle only across the sphere $d(x,\cdot)=R$, so
+that $P_{\partial}R_0(i\omega_k)\delta_x$ carries only hopping paths of length at
+least $R$ inside the ball. The Neumann series for $R_0$ inside the ball gives
+$\|P_\partial R_0(i\omega_k)\delta_x\|\le\kappa^{-1}(4t/\kappa)^R/(1-4t/\kappa)$
+and $\|T_\partial\|\le4t$, hence
+$\|T_\partial P_\partial R_0(i\omega_k)\delta_x\|\le(4t/\kappa)^{R+1}/(1-4t/\kappa)$;
+Cauchy-Schwarz in the last display together with
+$\|R_W(i\omega_k)\|\le|\omega_k|^{-1}$ then gives
+$|\omega_k|^{-1}\bigl((4t/\kappa)^{R+1}/(1-4t/\kappa)\bigr)^2$, which is
+\eqref{eq:leak}. The corresponding change of $\chi_x$ is bounded by the same
+Cauchy-Schwarz estimate on the Matsubara sum,
+$|\chi_x-\chi_x^{(0)}|\le\eta/(2\tau)$ with $\eta=(4t/\kappa)^{2R+2}/(1-4t/\kappa)^2$,
+and $2U\sum_{n\ge1}r_n<U\Omega^2/(12\tau^2)$ turns this into the bracket of
+\eqref{eq:buffer}. At $4t\le\kappa/16$ one has $1/(\kappa-4t)\le16/(15\kappa)$, and
+$(4t/\kappa)^{2R+2}\le\tau/\kappa$ by the choice of $R$, so
+$\eta\le(256/225)\tau/\kappa$ and the bracket is at most
+$(16/15+256/225)/\kappa=496/(225\kappa)$ and
+$496/(225\cdot24)=62/675$.
+\end{proof}
+\begin{proposition}[Arithmetic of the corridor]
+\label{prop:collapse}
+Suppose $0<\kappa\le U/4$ and $0\le t\le\kappa/64$, so that $t\le U/256$. Then
+\begin{equation}
+\frac{2^{27}t^2}{U}\le2^{19}t,\qquad
+\min\Bigl(2^{10}t,\ \frac{2^{27}t^2}{U}\Bigr)\le2^{10}t .
+\label{eq:collapse}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $2^{27}t^2/U=2^{27}(t/U)\,t$ and use $t/U\le\kappa/(64U)\le2^{-8}$, which gives
+$2^{27}t^2/U\le2^{19}t$; the minimum of the two numbers is then at most $2^{10}t$.
+\end{proof}
+\begin{lemma}[Classical oscillator $f$-sum rule, applied to the exact force]
+\label{lem:fsum}
+Let $x$ be any site of \eqref{eq:H} with force-scaled displacement
+$\psi_x=F_xX_x$, and let
+$C_x(i\nu_k)=\int_0^\beta e^{i\nu_ku}\langle\psi_x(u)\psi_x(0)\rangle du$ be taken in
+the exact interacting Gibbs state. Then for every $k\ne0$
+\begin{equation}
+0\le C_x(i\nu_k)\le\frac{U_x\Omega_x^2}{\nu_k^2}.
+\label{eq:fsum}
+\end{equation}
+In a translation-invariant thermal path representation with normalised Fourier
+coefficients $\psi_{x,k}=\beta^{-1}\int_0^\beta\psi_x(u)e^{-i\nu_ku}du$,
+\begin{equation}
+\E|\psi_{x,k}|^2\le\frac{U_x\Omega_x^2}{4\pi^2k^2\tau},\qquad
+\sum_{k\ge1}\E|\psi_{x,k}|^2\le\frac{U_x\Omega_x^2}{24\,\tau},
+\label{eq:fsum2}
+\end{equation}
+and the constant is $1/12$ when both signs of $k$ are summed. This is the
+classical oscillator $f$-sum rule; the only interacting input is that the oscillator
+coordinate commutes with the remainder of $H_\Lambda$, so the force-force response
+takes the free-oscillator form at the exact frequency $\Omega_x$. It is quoted here
+because it is the one frequency-uniform ingredient that survives on both routes
+discussed above, and it is not a new claim.
+\end{lemma}
+\begin{proof}
+The oscillator coordinate commutes with the electronic operators and the other
+oscillators, so \eqref{eq:dcomm} gives $[H_\Lambda,\psi_x]=-iF_xP_x/M_x$ and
+$[\psi_x,[H_\Lambda,\psi_x]]=U_x\Omega_x^2$; the opposite order of the double
+commutator has the opposite sign. Let $E_a$ enumerate the exact energies with weights
+$p_a=e^{-\beta E_a}/Z$. At nonzero $\nu$ the Lehmann expansion gives
+\begin{equation}
+C_x(i\nu)=\sum_{a,b}\frac{(p_a-p_b)(E_b-E_a)}{(E_b-E_a)^2+\nu^2}
+\bigl|(\psi_x)_{ab}\bigr|^2 .
+\label{eq:lehmann}
+\end{equation}
+Degenerate pairs contribute zero at nonzero $\nu$ and the imaginary parts cancel
+between $(a,b)$ and $(b,a)$, so every numerator is nonnegative, and
+$\sum_{a,b}(p_a-p_b)(E_b-E_a)|(\psi_x)_{ab}|^2
+=\langle[\psi_x,[H_\Lambda,\psi_x]]\rangle=U_x\Omega_x^2$. Replacing each denominator
+by $\nu^2$ proves \eqref{eq:fsum}. Then
+$\E|\psi_{x,k}|^2=C_x(i\nu_k)/\beta$ in a translation-invariant path measure, and
+$\sum_{k\ge1}k^{-2}=\pi^2/6$ gives \eqref{eq:fsum2}. The unbounded oscillator needs no
+Fock cutoff. The linear coordinate coupling is relatively form bounded with
+arbitrarily small relative bound against the harmonic potential, so
+$D(H_\Lambda^{1/2})=D(N_{\mathrm{osc}}^{1/2})$ and $\psi_x|\psi_a\rangle\in
+D(H_\Lambda^{1/2})$ for every eigenvector $|\psi_a\rangle$ of $H_\Lambda$. Parseval
+then gives
+$\langle\psi_a|[\psi_x,[H_\Lambda,\psi_x]]|\psi_a\rangle
+=2\sum_b(E_b-E_a)|(\psi_x)_{ab}|^2$ by monotone convergence of the nonnegative
+summands, so the double-commutator value $U_x\Omega_x^2$ used above is finite and
+exact.
+\end{proof}
+\begin{corollary}[Interval-certified two-slice fixture]
+\label{cor:fixture}
+At $B=6$ and $v=1/2$ in \eqref{eq:impurity},
+\begin{equation}
+\det(1+U)>15,\qquad \bigl|\Ggreen(1,0)_{00}\bigr|>52.89,
+\qquad \bigl|\Ggreen(1,0)_{00}\bigr|=52.8957540935\ldots
+\label{eq:fixture}
+\end{equation}
+The numbers were obtained from the exact closed form \eqref{eq:Gclosed} in
+outward-rounded interval arithmetic, evaluated with two independently written
+implementations and unlike precisions, so each enclosure provably contains the true
+value. They are calculated interval fixtures, not measured data. The fixture alone
+rejects the proposed uniform bound $|\Ggreen(1,0)_{00}|\le1$; the asymptotic theorem
+is analytical and is not established by the fixture.
+\end{corollary}
+\begin{lemma}[Boundary spring-constant bracket]
+\label{lem:canon}
+Let $b\ge2$, cut $\Lambda_L$ into rectangular blocks $B_\alpha$ of side lengths in
+$[b,2b-1]$, let $\partial$ be the set of physical bonds with endpoints in different
+blocks and $\partial_{\mathrm{src}}$ the set of source edges with endpoints in
+different blocks, and for $K'>0$ define the block-decoupled operator
+\[
+H_{\mathrm{blk}}(\xi;K')=\sum_\alpha H_{B_\alpha}(\xi)
++\sum_{b\in\partial}\Bigl(\frac{P_b^2}{2M_b}+\frac{K'}{2}X_b^2\Bigr),
+\]
+where $H_{B_\alpha}(\xi)$ keeps only the vertices, site Hubbard and Holstein
+operators, physical bonds and source edges internal to $B_\alpha$. Then for every
+real $\xi$, every $U_0,g_0,\mu\in\R$, and every $\Omega_0,\Omega_b>0$, in the full
+trace and in every fixed total-number and fixed spin-number sector,
+\begin{equation}
+\bigl|\log Z_{\Lambda_L}(\xi)-\log Z_{\mathrm{blk}}(\xi;K)\bigr|
+\le C_{\mathrm{bdry}}|\partial|+\beta|\xi|\,|\partial_{\mathrm{src}}|,
+\label{eq:bdry}
+\end{equation}
+with
+$C_{\mathrm{bdry}}=\beta\bigl(2|t|+4\Gb\bigr)
++\max\bigl\{\log\frac{Z_{\mathrm{ph}}(K/2)}{Z_{\mathrm{ph}}(K)},
+\log\frac{Z_{\mathrm{ph}}(K)}{Z_{\mathrm{ph}}(2K)}\bigr\}$ and
+$Z_{\mathrm{ph}}(K')=(2\sinh(\beta\sqrt{K'/M_b}/2))^{-1}$.
+\end{lemma}
+\begin{proof}
+In the untransformed frame of \eqref{eq:Hhubssh}, the Hubbard term and the site
+Holstein operators are strictly on-site, contribute zero terms crossing $\partial$,
+and commute with $N_\uparrow$ and $N_\downarrow$. On each crossing bond
+$b=\{x,y\}\in\partial$, $\|T_b\|_{\mathrm{op}}=2$ and $[X_b,T_b]=0$, so Young's
+inequality gives
+\[
+-\Bigl(2|t|+\frac{4g^2}{K}\Bigr)I-\frac{K}{4}X_b^2
+\le(-t+gX_b)T_b\le
+\Bigl(2|t|+\frac{4g^2}{K}\Bigr)I+\frac{K}{4}X_b^2
+\]
+on the form domain. Adding $\frac{K}{2}X_b^2$ on both sides yields the two-sided
+operator inequality
+\[
+H_{\mathrm{blk}}(\xi;K/2)-|\partial|\Bigl(2|t|+\frac{4g^2}{K}\Bigr)-|\xi||\partial_{\mathrm{src}}|
+\le H_{\Lambda_L}(\xi)\le
+H_{\mathrm{blk}}(\xi;2K)+|\partial|\Bigl(2|t|+\frac{4g^2}{K}\Bigr)+|\xi||\partial_{\mathrm{src}}| .
+\]
+Every operator here is self-adjoint with compact resolvent in each
+sector, so min-max monotonicity of eigenvalues bounds the two traces by
+$E=\beta|\partial|(2|t|+4\Gb)+\beta|\xi||\partial_{\mathrm{src}}|$. The boundary
+oscillators act on tensor factors decoupled from all blocks and commute with the
+number operators, so their partition functions factor out identically in every sector,
+$\log Z_{\mathrm{blk}}(\xi;K/2)-\log Z_{\mathrm{blk}}(\xi;K)
+=|\partial|\log[Z_{\mathrm{ph}}(K/2)/Z_{\mathrm{ph}}(K)]$ and likewise for $K$ to $2K$;
+inserting $\log Z_{\mathrm{blk}}(\xi;K)$ between the two bounds gives \eqref{eq:bdry}.
+\end{proof}
+\subsection{Proofs of the main results}
+
+\paragraph{Proof of Theorem~\ref{thm:witness}.}
+\begin{proof}
+The one-particle matrix in the site basis takes the values
+$h_3=\tfrac{\delta}{2}$ at the two end sites,
+$-\tfrac{\delta}{2}+2t^2/\delta$ at the middle site, and $-t$ on both bonds. Its
+antisymmetric vector $(1,0,-1)/\sqrt2$ is an eigenvector with energy $e_+=\delta/2$
+and endpoint weight $p_+(\mathrm{left})=1/2$. On
+$\mathrm{span}\{(1,0,1)/\sqrt2,(0,1,0)\}$ the remaining block has trace
+$2t^2/\delta$ and determinant $-\delta^2/4-t^2$, hence eigenvalues
+$e_-=-\delta/2$ and $e_{\mathrm{high}}=\delta/2+2t^2/\delta$; the amplitude ratio of
+the middle component to the symmetric endpoint component at energy $e_-$ is
+$\delta/(\sqrt2\,t)$, so the endpoint weight is
+\begin{equation}
+p_-(\mathrm{left})=\frac{A}{2},\qquad
+A=\left(1+\frac{\delta^2}{2t^2}\right)^{-1}.
+\label{eq:Aweight}
+\end{equation}
+The eigenvalue separation of the two low states is exactly $\delta$, arbitrarily
+small at fixed bare hopping, because increasing the middle barrier $2t^2/\delta$
+pays for it.
+
+Keep in \eqref{eq:first} only $n=1$ and the two ordered low-state pairs
+$(-,+)$ and $(+,-)$. Their Fermi difference is $\tanh(\beta\delta/4)$ and their
+ordered weight products sum to $A/2$, so every retained term is nonnegative and
+\begin{equation}
+a_{\mathrm{left}}\ge\frac{UA\,\Omega^2\,\delta\tanh(\beta\delta/4)}
+{(4\pi^2\tau^2+\Omega^2)\,(4\pi^2\tau^2+\delta^2)} .
+\label{eq:witnessgeneral}
+\end{equation}
+Now set $\delta=4\tau$. For $\Omega\le\tau\le t/4$ we have $\delta\le t$, hence
+$A\ge2/3$, and $\tanh(1)>3/4$, and $\pi^2<10$, so the right side of
+\eqref{eq:witnessgeneral} is bounded below by
+\begin{equation}
+\frac{(2/3)\cdot4\cdot(3/4)}{(40+1)(40+16)}\cdot\frac{U\Omega^2}{\tau^3}
+=\frac{1}{1148}\cdot\frac{U\Omega^2}{\tau^3}
+>\frac{1}{1200}\cdot\frac{U\Omega^2}{\tau^3}.
+\label{eq:constant}
+\end{equation}
+The constants used are elementary and exact: the identity
+$\int_0^1x^4(1-x)^4/(1+x^2)dx=22/7-\pi$ with a positive integrand gives $\pi<22/7$,
+hence $\pi^2<(22/7)^2<10$, and the Taylor terms of $e^2$ through degree four sum to
+$7$ with a strictly positive remainder, giving $\tanh(1)>3/4$. The arithmetic
+$(2/3)\cdot4\cdot(3/4)/(41\cdot56)=1/1148>1/1200$ is exact in rational arithmetic.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:torus}.}
+\begin{proof}
+The three chosen sites induce the open path, including at $L=4$, since the two
+endpoints $(0,0)$ and $(0,2)$ are at graph distance $2$. Write the static matrix in
+path/complement block form
+$h_B=\begin{pmatrix}h_3&V\\ V^*&BI-tA_{\mathrm{c}}\end{pmatrix}$, where
+$A_{\mathrm{c}}$ is the adjacency matrix of the complement of the three sites. The
+complement spectrum is at least $B-4t$, and $\|V\|\le\sqrt6\,t<4t$. For fixed finite
+$L,t,\tau,\Omega$ the low-sector Schur complement
+\begin{equation}
+S(B,z)=h_3-z-V\bigl(BI-tA_{\mathrm{c}}-z\bigr)^{-1}V^*
+\label{eq:schur}
+\end{equation}
+converges uniformly to $h_3-z$ on any compact set of $z$ away from the three simple
+eigenvalues of $h_3$. The inverse of \eqref{eq:schur} is the upper-left $3\times3$
+block $[(h_B-z)^{-1}]_{11}$ of the full resolvent, and the remaining blocks
+$12$, $21$ and $22$ are $O(B^{-1})$ uniformly on small contours around those
+eigenvalues, so the full resolvent converges to
+$(h_3-z)^{-1}\oplus0$ there. Contour integration then gives convergence of the
+spectral projections, and residues give convergence of the two low eigenvalues and
+their local weights. No limit is taken in $L$.
+
+Because every summand of \eqref{eq:first} is nonnegative, retaining only $n=1$ and
+the two converging low-state pairs keeps a sum that converges to the right side of
+\eqref{eq:witnessgeneral}, which by \eqref{eq:constant} exceeds
+$U\Omega^2/(1200\tau^3)>U\Omega^2/(2400\tau^3)$. Hence there is a finite $B_0$ with
+\eqref{eq:torus} for all $B\ge B_0$. No explicit value or uniform estimate for $B_0$
+is claimed; the prefactor $1/2400$ only absorbs the loss in the embedding.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:annealed}.}
+\begin{proof}
+Let $\mathcal{G}_R(x)=\{b_0:B_R(x)\cap D_\kappa(b_0)=\varnothing\}$. On
+$\mathcal{G}_R(x)$ the buffer estimate \eqref{eq:buffer} of
+Lemma~\ref{lem:gapped} gives $a_x(W)\le(62/675)U\Omega^2/(\tau^2\kappa)$. On the
+complement, the universal bound of Lemma~\ref{lem:aux}(i),
+$a_x(W)\le U\Omega^2/(48\tau^3)$, applies, and the union bound with
+Lemma~\ref{lem:rarity} at $|B|=1$ gives
+$P_s(\mathcal{G}_R(x)^c)\le|B_R(x)|e^{-U/(48\tau)}$. Splitting the expectation
+proves the first inequality of \eqref{eq:annealed}.
+
+For the second, put $u=U/(48\tau)\ge64/48$ and $q_0=\kappa/U\le1/4$, so that
+$\kappa/\tau=q_0U/\tau=48q_0u\le12u$. If $R\ge1$ then $16^R<\kappa/\tau\le12u$ by the
+definition of $R$, and Bernoulli's inequality gives $16^R=(1+15)^R\ge1+15R>12R$, so
+$R\le u$; if $R=0$ this is immediate. Hence
+\[
+\frac{U\Omega^2}{24\tau^2}\frac{2R^2+2R+1}{2\tau}e^{-u}
+=u(2R^2+2R+1)e^{-u}\frac{\Omega^2}{\tau^2}
+\le(2u^3+2u^2+u)e^{-u}\frac{\Omega^2}{\tau^2}<12\frac{\Omega^2}{\tau^2},
+\]
+because $e^u>u+u^2/2+u^3/6$ implies $2u^3+2u^2+u<12e^u$. Setting $\kappa=U/4$
+turns the bracket into $4\cdot62/675+12=8348/675<25/2$, which also uses
+$t\le\kappa/64\le U/256$.
+
+For \eqref{eq:ray}, fix $C$ and take $\tau=C\Omega$ with $\Omega\downarrow0$. Then
+$u=U/(48C\Omega)\to\infty$ while $R=O(\log(1/\Omega))$, so the rare-defect term
+tends to zero and only the gapped term survives; at $\kappa=U/4$ its coefficient is
+$(62/675)(U/\kappa)/C^2=248/(675C^2)$, and $496<675$.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:rp}.}
+\begin{proof}
+(i) On the dimer $h(b_1,b_2)$ has eigenvalues
+$\tfrac{b_1+b_2}{2}\pm\sqrt{(\tfrac{b_1-b_2}{2})^2+t^2}$, so
+\[
+\det\bigl(I+e^{-h(b_1,b_2)}\bigr)
+=2e^{-(b_1+b_2)/2}\Bigl[\cosh\frac{b_1+b_2}{2}
++\cosh\sqrt{\Bigl(\frac{b_1-b_2}{2}\Bigr)^2+t^2}\Bigr].
+\]
+Taking $(b_1,b_2)=(b,b),(b,-b),(-b,-b)$ and squaring, the claimed inequality is
+equivalent to
+$\cosh b+\cosh t<1+\cosh\sqrt{b^2+t^2}$, which is the statement
+\[
+\cosh\sqrt{b^2+t^2}-1-(\cosh b-1)-(\cosh t-1)
+=\sum_{n\ge2}\frac{(b^2+t^2)^n-b^{2n}-t^{2n}}{(2n)!}
+>\frac{2b^2t^2}{4!}=\frac{b^2t^2}{12}
+\]
+for $b,t>0$, because every numerator is a sum of mixed terms and positive. At
+$b=1$, $t=2$ this gives \eqref{eq:dimerfail}, whose endpoints are enclosed by
+outward ball arithmetic and independently by a four-state Fock trace.
+
+(ii) Replacing $b_2$ by $-b_2$ after the particle-hole transformation on the
+reflected site maps the one-particle spectrum to
+$\{-(b_1-b_2)/2,(b_1-b_2)/2,-\rho,\rho\}$ with
+$\rho=\sqrt{((b_1+b_2)/2)^2+t^2}$, which is \eqref{eq:dimerph}.
+
+The first term of \eqref{eq:dimerph} is not positive semidefinite by itself: at
+$x_1=0$, $x_2=1$ its $2\times2$ determinant is $4\bigl(1-\cosh^2(\beta/2)\bigr)<0$ for
+every $\beta>0$. It becomes positive semidefinite when combined with the leading term of the
+even-sector expansion. With $H_0=\tfrac{b_1+b_2}{2}\sigma_z$ and $V=-t\sigma_x$, the
+Duhamel series for $\Tr_{\mathrm{even}}e^{-\beta(H_0+V)}$ retains only even orders
+because the odd orders carry a single $\sigma_x$ and trace zero. Since $\sigma_x$
+anticommutes with $\sigma_z$, the $2m$-th order is
+\[
+t^{2m}\int_{0\le u_{2m}\le\dots\le u_1\le\beta}
+2\cosh\Bigl(\alpha(u)\frac{b_1+b_2}{2}\Bigr)\,du_1\dots du_{2m},
+\qquad
+\alpha(u)=\beta-2u_1+2u_2-\dots+2u_{2m},
+\]
+an integral over the ordered simplex, whose volume is $\beta^{2m}/(2m)!$ and whose
+integrand is already the $2m$-th order term. For every real $\alpha$,
+$2\cosh\bigl(\alpha\tfrac{b_1+b_2}{2}\bigr)
+=2\cosh\bigl(\tfrac{\alpha b_1}{2}\bigr)\cosh\bigl(\tfrac{\alpha b_2}{2}\bigr)
++2\sinh\bigl(\tfrac{\alpha b_1}{2}\bigr)\sinh\bigl(\tfrac{\alpha b_2}{2}\bigr)$
+is a sum of two rank-one kernels $f(b_1)f(b_2)$, so every $m\ge1$ order is a positive
+combination of such kernels. The $m=0$ order is $2\cosh\bigl(\beta\tfrac{b_1+b_2}{2}\bigr)$,
+and
+\[
+2\cosh\frac{\beta(b_1-b_2)}{2}+2\cosh\frac{\beta(b_1+b_2)}{2}
+=4\cosh\Bigl(\frac{\beta b_1}{2}\Bigr)\cosh\Bigl(\frac{\beta b_2}{2}\Bigr)
+\]
+is the rank-one kernel $f(b_1)f(b_2)$ with $f(b)=2\cosh(\beta b/2)$. Hence the
+odd-sector term plus the $m=0$ order is positive semidefinite, adding the $m\ge1$
+orders keeps the even-sector trace positive semidefinite, and \eqref{eq:dimerph} is
+positive semidefinite. The Hadamard square of a positive semidefinite matrix is
+positive semidefinite.
+
+(iii) Both minors of \eqref{eq:c4fail} are computed in $128$-bit outward ball
+arithmetic from $\exp$ and $\det$ of the four-by-four matrix \eqref{eq:c4h}, and
+independently by diagonalizing that matrix at $80$ decimal digits and summing over the
+sixteen occupation states of the one-spin Fock space; the two enclosures agree to more
+than twenty-five significant digits and both are strictly negative. The reproducing
+identity relating $M_2$ to $K_{\mathrm{direct}}$ on $S\times S$, with the diagonal
+similarity $D(u)=e^{\beta(u_1+u_2)}$ removed, is checked to an absolute error below
+$10^{-12}$. The mechanism is that a
+particle-hole transformation on the reflected half reverses the sign of the hopping on
+the bonds inside each half, which is harmless, and turns the two cut bonds into pairing
+terms whose relative sign is fixed by the zero flux of the four-site loop rather than
+by the canonical $\pi$ flux for which reflection positivity is known. Because the
+minor is a continuous function of the fields and because sending the static fields to
+$+\infty$ on the sites outside an induced four-cycle decouples those sites, the same
+negative minor persists on any larger bipartite ring or square torus containing an
+induced $C_4$.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:amp}.}
+\begin{proof}
+Both $U_1$ and $U_2$ are symmetric and positive definite. Their product is similar to
+the symmetric positive-definite matrix $U_1^{1/2}U_2U_1^{1/2}$, so all eigenvalues
+$\lambda_j$ of $U$ are positive, and
+$\det U=e^{-\Tr h_1-\Tr h_2}=1$ because the two slices carry opposite level shifts
+and the bath level is zero. Hence $\det(1+U)=\prod_j(1+\lambda_j)>1$.
+
+Set $d=\sqrt{B^2/4+v^2}$, $a=B/(2d)$, $c=\cosh d$, $s=\sinh d$. The two off-diagonal
+entries cancel in $U_1^{-1}+U_2$, giving
+$U_1^{-1}+U_2=2e^{-B/2}\diag(c-as,\,c+as)$ with both diagonal entries positive
+because $0<a<1$. Therefore
+\begin{equation}
+\bigl|\Ggreen(1,0)_{00}\bigr|
+=\frac{e^{B/2}}{(1-a)e^{d}+(1+a)e^{-d}}
+=\frac{1}{(1-a)e^{d-B/2}+(1+a)e^{-d-B/2}} .
+\label{eq:Gclosed}
+\end{equation}
+Since $d\ge B/2$ and $d+B/2\ge B$ we have $d(d+B/2)\ge B^2/2$, hence
+$1-a=v^2/[d(d+B/2)]\le2v^2/B^2$, and since
+$d-B/2=v^2/(d+B/2)\le v^2/B$ and $1+a\le2$,
+\begin{equation}
+\bigl|\Ggreen(1,0)_{00}\bigr|\ \ge\
+\frac{1}{(2v^2/B^2)\,e^{v^2/B}+2e^{-B}},
+\label{eq:Glower}
+\end{equation}
+whose denominator tends to zero as $B\to\infty$. This proves divergence without any
+floating-point asymptotic fit. For the rate, expand
+$d-B/2=v^2/B+O(B^{-3})$ and $1-a=2v^2/B^2+O(B^{-4})$ in \eqref{eq:Gclosed}.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:gc}.}
+\begin{proof}[Proof summary]
+Five exact steps, each with a certified constant.
+\emph{(1) Lang-Firsov diagonalisation of the site interaction, analyticity, and
+polymer factorisation.} Applying the site Lang-Firsov unitary
+$S_{\mathrm{LF}}=\frac{g_0}{\Omega_0}\sum_{x\in\Lambda_L}(n_x-1)(a_x^\dagger-a_x)$
+(which commutes with $X_b,P_b,n_{x\sigma},N$ and vanishes when $g_0=0$) transforms
+$H_{\Lambda_L}(\xi)$ into
+\[
+\widetilde{H}_{\Lambda_L}(\xi)
+=D_0(\Ueff,\mu)+\sum_{x\in\Lambda_L}\Omega_0 a_x^\dagger a_x
++\sum_{b\in\mathcal{E}_{\Lambda_L}}\left(\frac{P_b^2}{2M_b}+\frac{K}{2}X_b^2\right)
++\widetilde{V}_t+\widetilde{V}_g+\widetilde{V}_{\mathrm{src}}(\xi)+C_0 I,
+\]
+where $C_0=(\frac{U_0}{4}-\frac{g_0^2}{\Omega_0})|\Lambda_L|$ cancels in every
+Gibbs ratio, $D_0(\Ueff,\mu)=-\frac{\Ueff}{2}N_{\mathrm{odd}}-\mu N$ with
+$N_{\mathrm{odd}}=\sum_x(n_{x\uparrow}-n_{x\downarrow})^2$ is a commuting sum of
+local Hermitian terms $h_x=-\frac{\Ueff}{2}(n_{x\uparrow}-n_{x\downarrow})^2-\mu n_x$,
+and the bond and source operators acquire unitary Weyl dressings
+$\widetilde{T}_b=\sum_\sigma(c_{x\sigma}^\dagger c_{y\sigma}
+D_x(\alpha_{\mathrm{LF}})D_y(-\alpha_{\mathrm{LF}})+\mathrm{h.c.})$ and
+$\widetilde{Y}_{e'}(\theta)=e^{i\theta}\Delta_x^\dagger\Delta_y
+D_x(2\alpha_{\mathrm{LF}})D_y(-2\alpha_{\mathrm{LF}})+\mathrm{h.c.}$ with
+$\alpha_{\mathrm{LF}}=g_0/\Omega_0$ and $D_x(\gamma)=e^{\gamma(a_x^\dagger-a_x)}$.
+For complex $\xi$ the semigroup is norm analytic and the Dyson series is trace-norm
+summable: at Dyson order $K_{\mathrm{tot}}$, the bond phonon trace contributes at
+most $(2\sinh(\beta\Omega_b/4(K_{\mathrm{tot}}+1)))^{-|\mathcal{E}_{\Lambda_L}|}$
+and, when $g_0\ne0$, the Holstein oscillator trace at the largest time gap
+$\Delta_{j^*}\ge\beta/(K_{\mathrm{tot}}+1)$ contributes
+$(1-e^{-\Delta_{j^*}\Omega_0})^{-|\Lambda_L|}=O((K_{\mathrm{tot}}+1)^{|\Lambda_L|})$,
+both growing only polynomially in $K_{\mathrm{tot}}$ and dominated by
+$\Gamma(K_{\mathrm{tot}}/2+1)$. Every insertion operator $\widetilde{T}_b$,
+$\widetilde{Y}_{e'}$ and $\widetilde{\Delta}_x^\dagger\widetilde{\Delta}_y$ is even
+in fermions and acts only on the endpoints of its edge, so operators on
+vertex-disjoint supports commute identically and the normalised partition function
+factorises into a sum over vertex-disjoint connected polymers $E$.
+\emph{(2) Activity bound without an atomic gap.} Because $D_x(\gamma)$ is unitary on
+the site phonon space, $\|\widetilde{T}_b\|_{\mathrm{op}}=\|T_b\|_{\mathrm{op}}=2$
+and $\|\widetilde{Y}_{e'}(\theta)\|_{\mathrm{op}}=1$. Keeping $D_0(\Ueff,\mu)$
+unexpanded inside the reference semigroup $e^{-\Delta_j H_0}$, the multilinear
+Schatten-H\"older inequality uses only positivity of $e^{-\Delta_j D_{0,S_E}}$ and
+factorisation of the unperturbed site trace, giving
+$\prod_j\|e^{-\Delta_j D_{0,S_E}}\|_{\beta/\Delta_j}
+=\operatorname{Tr}(e^{-\beta D_{0,S_E}})=z_0(\beta;\Ueff,\mu)^{|S_E|}$ where
+$z_0(\beta;\Ueff,\mu)=1+2e^{\beta(\mu+\Ueff/2)}+e^{2\beta\mu}>0$ cancels
+identically against $Z_0=z_0^{|\Lambda_L|}Z_{\mathrm{ph},0}$. Evaluating the exact
+positive Gaussian Wick contractions of the bond oscillators, each pair of which
+contributes $\int_0^\beta\int_0^\beta C_\beta(|u-v|)\,du\,dv=\beta/K$, gives
+\begin{equation}
+|w(E)|\le\left(e^{2\beta|t|+2\beta\Gb}-1\right)^{|E_{\mathrm{phys}}|}
+\left(e^{\beta|\xi|}-1\right)^{|E_{\mathrm{src}}|},\qquad
+|w_{xy}(E)|\le\left(e^{2\beta|t|+2\beta\Gb}-1\right)^{|E|},
+\label{eq:activity}
+\end{equation}
+and $e^x-1\le x/(1-x/2)$ for $x\in[0,2)$ turns the two exponents into the common
+bound $\varepsilon=2/1023$, using $2\beta|t|+2\beta\Gb\le2^{-9}$ and
+$\beta|\xi|\le2^{-9}$.
+\emph{(3) Graph counting.} A depth-first traversal rooted at any vertex shows that a
+degree-$D$ graph has at most $D^{2k}$ connected edge sets of size $k$ containing a
+given vertex, and connectivity gives $|S_E|\le k+1$. With $D=4$ the Kotecký-Preiss
+sum is then at most $3\sum_{k\ge1}(48\varepsilon)^k=3q_{\mathrm{GC}}/(1-q_{\mathrm{GC}})
+=b_{\mathrm{GC}}<1$, which is the origin of the factor $48$.
+\emph{(4) Support deletion and the source derivative.} The Kotecký-Preiss criterion
+gives $|\widetilde Z_{\Lambda_L\setminus S}/\widetilde Z_{\Lambda_L}|\le e^{|S|}$,
+so the marked polymer sum is bounded by $A_{\mathrm{GC}}q_{\mathrm{GC}}^d$ because any
+connected polymer connecting $x$ and $y$ has at least $d(x,y)$ edges. The distance
+shell of a torus holds at most $4d$ sites, which gives \eqref{eq:rmax}. For the
+source, the degree rises to $6$ and the criterion holds with
+$q_{\mathrm{src}}=108\varepsilon=72/341$ and $b_{\mathrm{src}}=216/269<1$; since
+translation invariance gives
+$p'(0)=2\beta\operatorname{Re}(e^{i\theta}\langle\Delta_0^\dagger\Delta_r\rangle)$, and Cauchy's
+formula on $|\xi|=\xi_0$ bounds the remainder of order at least two by
+$4\xi^2/\xi_0^2$, \eqref{eq:source} follows.
+\emph{(5) Certification.} Every rational constant in \eqref{eq:constants} and
+\eqref{eq:constants2} is replayed in exact rational arithmetic and outward-rounded
+interval arithmetic.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:canon}.}
+\begin{proof}[Proof summary]
+Write $\widehat Z$ for the partition function divided by the free-phonon factor (both
+bond and Holstein free oscillators). By Lemma~\ref{lem:canon}, distributing the $N$
+particles among the blocks adds at most $O(b^{-2}\log b)|\Lambda_L|$, so
+$\log\widehat Z_{\Lambda_L,N}(0)$ is superadditive up to $O(b^{-1})|\Lambda_L|$ and
+the canonical pressure density $f_{\mathrm{can}}(n)=\lim_{L\to\infty}L^{-2}\log
+\widehat Z_{\Lambda_L,N_L}(0)$ is concave in $n\in[0,2]$. Its supporting slope at
+any interior $n\in(0,2)$ is $-\beta\mu$ for an admitted $\mu\in\R$, and the
+finite-volume Legendre discrepancy $\delta_L=L^{-2}(\log\widehat Z_{\Lambda_L}(0;\mu)
+-\log\widehat Z_{\Lambda_L,N}(0)-\beta\mu N)$ is nonnegative and tends to $0$.
+Since $H_{\Lambda_L}(\xi)$ is linear in real $\xi$ and self-adjoint,
+$\xi\mapsto L^{-2}\log\widehat Z_{\Lambda_L,N}(\xi)$ is convex, so its derivative at
+$\xi=0$ is bounded by $(p_{\Lambda_L}(\xi)-p_{\Lambda_L}(0))/\xi+\delta_L/\xi$.
+Because Theorem~\ref{thm:gc} holds uniformly in $\mu$ and $\Ueff$, taking
+$\limsup_{j\to\infty}$ at fixed $\xi\in(0,\xi_0/2]$, then $\xi\downarrow0$, and
+optimising over the phase $\theta$ gives \eqref{eq:canon}. Inverting
+$\beta|t|+\beta\Gb\le2^{-10}$ gives \eqref{eq:tpair}.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:min-att}.}
+\begin{proof}
+Write $\Ueff^{\mathrm{att}}:=-\Ueff>0$. After the Lang-Firsov transformation
+$S_{\mathrm{LF}}$ of Theorem~\ref{thm:gc}, $D_0(\Ueff,\mu)=\frac{\Ueff^{\mathrm{att}}}{2}
+N_{\mathrm{odd}}-\mu N$ matches \cite{sshbond3} verbatim. When $g_0=0$, part (i)
+is \cite{sshbond3}. When $g_0\ne0$, writing the trace in the occupation basis along
+imaginary time factors out the real Holstein phonon path-integral weight
+$e^{-\Phi_\beta[n]}\in(0,1]$ \cite{stage6}, which leaves every entrywise
+nonnegative majorant of \cite{sshbond3} upper bounded by its $\Phi_\beta\equiv0$
+value; since the site Holstein term contributes zero bond terms across block
+boundaries, the canonical boundary bracket of \cite{sshbond3} holds verbatim.
+Combining the domain of part (i) with Theorem~\ref{thm:canon} yields
+\eqref{eq:minatt}. At $t=g=0$, $H_\Lambda$ is diagonal in the site occupation basis,
+while $\Delta_x^\dagger\Delta_y$ changes $n_x$ by $+2$ and $n_y$ by $-2$, so
+$\langle\Delta_x^\dagger\Delta_y\rangle=0$ for all $x\ne y$, all $\beta>0$, and all
+$\mu,\Ueff\in\R$; the scale $T^*\sim|\Ueff|$ governs only local on-site double
+occupancy $\langle n_{x\uparrow}n_{x\downarrow}\rangle$, not off-diagonal spatial
+pair coherence.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:min-rep}.}
+\begin{proof}
+For $\Ueff>0$, on each site $x$ the atomic eigenvalues of
+$h_x=-\frac{\Ueff}{2}(n_{x\uparrow}-n_{x\downarrow})^2-\mu n_x$ satisfy
+$E(0)-E(1)=\Ueff/2+\mu\ge G$ and $E(2)-E(1)=\Ueff/2-\mu\ge G$ in the Mott window
+$|\mu|<\Ueff/2$, whereas in the dilute windows $|\mu|>\Ueff/2$ the ground state is
+$n_x=0$ ($\mu<-\Ueff/2$) or $n_x=2$ ($\mu>\Ueff/2$) with excitation gap at least
+$G$ to $n_x=1$ and at least $2G$ to the opposite doubly/empty state. Setting
+$v=e^{-\beta G/2}\in(0,1)$ and counting the weight after subtracting $\frac{G}{2}$
+on excited states gives the single-site factor $z_b/z_a\le(1+v)/(1+v^2)<5/4$ in the
+Mott window and $z_b/z_a\le(1+2v+v^3)/(1+v^2)^2<3/2$ in the dilute windows (exact
+polynomial inequalities verified in rational arithmetic). Following the SOS-plus-Wick
+polymer expansion of \cite{sshbond3} with $e^{-\Phi_\beta[n]}\le1$ and the
+signless hopping operator $B_b$ (which satisfies $L_t|t|B_{E_t}\le\frac{G}{2}
+\sum_{x\in S_E}\mathbf{1}_{\mathrm{exc},x}+16|E_t|L_t^2 t^2/G$), setting
+$L_t=2^{10},L_s=2^{11}$ for $c=5/4$ ($\beta t^2/G\le2^{-26}$) reproduces every
+constant of \cite{sshbond3}, and setting $L_t=2^{10}$ (grand canonical) or
+$L_t=2^{11},L_s=2^{12}$ (canonical) for $c=3/2$ yields the stated constants in
+(i) and (iii). On even tori, the full particle-hole unitary
+$U_{\mathrm{ph}}:c_{x\sigma}^\dagger\mapsto(-1)^{x_1+x_2}c_{x\sigma}$,
+$a_x\mapsto-a_x$, $X_b\mapsto X_b$ satisfies $U_{\mathrm{ph}}T_b
+U_{\mathrm{ph}}^\dagger=T_b$ (since $c_{x\sigma}c_{y\sigma}^\dagger
+=-c_{y\sigma}^\dagger c_{x\sigma}$ on distinct sites) and maps $n_x-1\mapsto-(n_x-1)$,
+leaving $D_0(\Ueff,0)$ and the Holstein term invariant and mapping
+$N\mapsto2|\Lambda_L|-N$. Thus $f_{\mathrm{can}}(n)=f_{\mathrm{can}}(2-n)$ is
+symmetric and concave on $[0,2]$, so $\mu=0$ supports $n=1$ at every $T>0$, giving
+\eqref{eq:minrep}. For (iv), at $g=g_0=0$ and $|\mu|=\Ueff/2$, two atomic levels
+($n_x=1$ and $n_x=0$ or $n_x=2$) are exactly degenerate, so the single-bond polymer
+activity in the $\Omega_0\to\infty$ atomic-gap expansion satisfies
+$w_\infty(\{e\})\ge(\cosh(\beta t)-1)/4$ independently of $\Ueff>0$, exceeding $2$
+at $\beta t=3$ for every $\Ueff>0$ even when $\beta t^2/\Ueff\to0$.
+\end{proof}
+\paragraph{Proof of Proposition~\ref{prop:nonmonotone}.}
+\begin{proof}
+In the two-site dimer Fock space ($\dim=16$), $H$ is block diagonal in
+$(N_\uparrow,N_\downarrow)$ with integer-valued matrix blocks of size at most $4$ at
+$U_0\in\{0,4\}$, so the exact eigenvalues are $\{-\mu N_0+E\}$ with rational sums
+and simple radicals $\sqrt{16+U_0^2}$ and $\sqrt{4+U_0^2/4}$: in the $(1,1)$ sector
+with basis $\{|1\uparrow,1\downarrow\rangle,|2,0\rangle,|0,2\rangle,
+|1\downarrow,1\uparrow\rangle\}$, the centered Hamiltonian at $t=1,\mu=0$ has
+eigenvalues $\{-U_0/2,\,U_0/2,\,\pm\sqrt{4+(U_0/2)^2}\}$, while $\Delta_0^\dagger
+\Delta_1$ couples $|2,0\rangle\leftrightarrow|0,2\rangle$. Outward-rounded rational
+interval evaluation of the finite matrix traces certifies all enclosures in (i) and
+(ii). Physically, in (i) increasing $U_0$ lowers the singly occupied energy
+$E(1)=-U_0/2-\mu$ relative to $E(0)=0$ and populates the $N=2$ pair-coherent
+multiplet; in (ii) at $\mu=5$, increasing $U_0$ lifts Pauli blocking of $n=2$
+doublons toward empty-doublon resonances.
+\end{proof}
+\paragraph{Proof of Theorem~\ref{thm:routes}.}
+\begin{proof}
+(i) Completing the square is exact, and $T_b^2$ expands as
+$h_{b,\uparrow}^2+h_{b,\downarrow}^2+2h_{b,\uparrow}h_{b,\downarrow}$ with
+$h_{b,\sigma}^2=(n_{x\sigma}-n_{y\sigma})^2$ diagonal and the cross term transferring
+both spins at once, so $(-1)^{n_z}$ and hence $N_{\mathrm{odd}}=\sum_z(n_{z\uparrow}
+-n_{z\downarrow})^2$ are conserved. On the paired sector the six hard-core pair states
+give the integer matrix whose exact spectrum is $\{0,4,4,4,8,12\}$ with eigenvector
+$(1,2,1,1,2,1)^{\mathrm T}$ for the value $12$, certified by the integer polynomial
+identity $M(M-4)(M-8)(M-12)=0$. On the fully singly occupied sector
+$\frac14T_b^2=\frac12(1-P_{xy})=\frac14-2\mathbf S_x\cdot\mathbf S_y$, twice a singlet
+projector, and the four-site Heisenberg ring gives the same spectrum on the
+spin-balanced subspace, which is where the value $12$ is attained a second time. On
+the remaining invariant sectors the spectrum of $\Sigma_4$ is computed in exact
+integer arithmetic as well, and its maximum is strictly smaller: $10$ on the
+$24$-dimensional spin-balanced $\{N_{\mathrm{odd}}=2\}$ sector, $8$ on the two singly
+occupied $S_z=\pm1$ sectors of dimension $4$, $6$ on the two polarised
+$\{N_{\mathrm{odd}}=2\}$ sectors of dimension $12$, and $0$ on the two fully polarised
+sectors. The half-filled space has $\binom84=70$ states, and the verification covers
+all $70$: the spectrum is computed on nine individually invariant sectors, which pair
+into six classes under the global spin flip. Hence the maximum of $\Sigma_4$ equals
+$12$ on the unpaired sectors as well as on the paired sector.
+(ii) For each spin species, canonical anticommutation gives
+$[h_{b,\sigma},h_{b',\sigma}]=c_{x\sigma}^\dagger c_{z\sigma}-c_{z\sigma}^\dagger
+c_{x\sigma}$, and the two spin species commute, so the square of $i$ times the
+commutator is $(n_{x\sigma}-n_{z\sigma})^2$ of norm one per spin and the operator norm
+is $2$. In each spin's one-particle matrices, writing $E_{xy}$ for the matrix
+unit, $h_b=E_{xy}+E_{yx}$ and $h_{b'}=E_{yz}+E_{zy}$. Commutation with $h_b$
+maps $h_{b'}$ to $E_{xz}-E_{zx}$ and maps that matrix back to $h_{b'}$.
+Thus $\operatorname{ad}_{T_b}^k(T_{b'})$ never vanishes. In the expansion of
+$\operatorname{ad}_S^k(H_\Lambda)$, the coefficient of $P_b^kX_{b'}$ comes from
+$gX_{b'}T_{b'}$ with $k$ commutations by $-i(g/K)P_bT_b$. Commuting through a
+phonon coordinate instead reduces the momentum degree; the quadratic phonon
+Hamiltonian and the coordinate-free terms do not contribute to this monomial.
+The coefficient is therefore $g(-ig/K)^k\operatorname{ad}_{T_b}^k(T_{b'})$,
+which is nonzero for $g\ne0$. The single-oscillator
+moment is $\langle P_b^2\rangle_{0,\beta}=\frac{K}{2\Omega}\coth(\beta\Omega/2)$.
+(iii) At $g=0$ the two spin species are independent, so the singlet-pair correlator
+factors into a square of the single-particle correlator, and Fourier inversion gives
+$G_{\Lambda_L,\beta}(r)$ as the stated lattice sum. Taking $L\to\infty$ turns the sum
+into a Riemann integral, and $\beta t\to\infty$ restricts it to the Fermi sea
+$\{\cos k_x+\cos k_y>0\}$ by dominated convergence because the Fermi surface has
+measure zero. In rotated coordinates $u=(k_x+k_y)/2$, $v=(k_x-k_y)/2$ the sea is the
+diamond $|u|<\pi/2$, $|v|<\pi/2$ up to a Jacobian $2$, and the two separated integrals
+give \eqref{eq:staircase}. Since $\pi^{-4}d^{-2}$ dominates $Aq^{d}$ for any $q<1$ at
+large $d$, the negative statement follows. As an outward-rounded rational check, at
+$m=2$ one has $4/(9\pi^4)\approx4.5627\times10^{-3}>A_{\mathrm{GC}}q_{\mathrm{GC}}^3
+\approx2.7359\times10^{-3}$.
+\end{proof}

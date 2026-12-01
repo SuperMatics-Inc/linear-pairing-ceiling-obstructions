@@ -1,0 +1,19 @@
+\begin{tikzpicture}[
+  card/.style={draw,rounded corners=2pt,align=center,inner sep=5pt},
+  target/.style={card,fill=violet!10,draw=violet!70!black,text width=11.8cm},
+  obstruction/.style={card,fill=orange!10,draw=orange!65!black,text width=3.55cm,minimum height=2.15cm},
+  surviving/.style={card,fill=teal!9,draw=teal!65!black,text width=5.1cm,minimum height=1.35cm},
+  scope/.style={card,fill=blue!6,draw=blue!60!black,text width=5.1cm,minimum height=1.35cm}
+]
+\node[target] (goal) at (0,0) {Does the pair-decay scale fall linearly\\with phonon frequency as $\Omega\downarrow0$? \textbf{OPEN}};
+\node[obstruction] (fixed) at (-4,-2.0) {\textbf{Fixed fields}\\A local coefficient\\diverges at fixed\\$\tau/\Omega$.};
+\node[obstruction] (annealed) at (0,-2.0) {\textbf{Annealed fields}\\One coefficient stays\\bounded; the tested\\reflection kernels fail.};
+\node[obstruction] (determinant) at (4,-2.0) {\textbf{Determinant}\\Positivity gives no\\uniform bound on\\the propagator.};
+\begin{pgfonlayer}{background}
+\draw[->,gray!70] (goal.south) to (fixed.north);
+\draw[->,gray!70] (goal.south) to (annealed.north);
+\draw[->,gray!70] (goal.south) to (determinant.north);
+\end{pgfonlayer}
+\node[scope] (scope) at (-2.9,-4.4) {These results limit specific proof methods. They do not refute the linear ceiling.};
+\node[surviving] (ceiling) at (2.9,-4.4) {A weaker ceiling survives:\\$k_BT_{\rm pair}\le1024(|t|+G_b)$.\\It does not shrink with $\Omega$.};
+\end{tikzpicture}

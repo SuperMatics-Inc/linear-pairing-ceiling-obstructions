@@ -1,9 +1,10 @@
 # Claim-to-source map
 
-Every numbered statement of `paper/main.tex` is traced below to the record that
-proves it. Paper line ranges refer to `paper/main.tex` as shipped in this repository
-and denote the full extent of the environment that carries the label. Source line
-numbers refer to the record files under `records/`, named in each row.
+The labels below locate statements in the current manuscript and trace them to
+their source records. Paper line ranges refer to `paper/main.tex` in tag `v1.2.0`;
+current statements may be in `paper/proofs.tex`. See [the errata](CHANGES-READABLE.md)
+for corrections to the released wording. Record line numbers still refer to the
+named files under `records/`.
 
 Label taxonomy used in the paper and here: **PROVED** (analytic derivation in the
 source record, step by step), **CERTIFIED** (verified by exact rational arithmetic or

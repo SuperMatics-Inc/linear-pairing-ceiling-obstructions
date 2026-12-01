@@ -1,10 +1,26 @@
 # Method obstructions to linear-in-frequency pairing ceilings in electron-phonon models
+
+This paper asks whether the pair-ordering scale in electron-phonon models must fall linearly with phonon frequency as phonons slow. It proves that several specific proof routes fail or stop short: a fixed-field cumulant grows locally, annealing controls only its first coefficient, tested reflection kernels fail positivity, and a positive determinant does not control a conditional propagator. A weaker frequency-uniform high-temperature ceiling and several strong-coupling bounds are proved only under stated conditions. The proposed linear-in-frequency ceiling remains open: this paper neither proves nor disproves it, and it gives no physical counterexample or measured transition temperature.
+
+![Route map: specific proof routes fail or remain limited; a weaker high-temperature ceiling survives while the linear-in-frequency ceiling stays open.](paper/figures/route-map.png)
+
+| Result | Conditions | Status |
+| :-- | :-- | :-- |
+| Linear-in-frequency pairing ceiling | Spinful Holstein or bond-SSH on square tori; fixed nearest-neighbour hopping $t>0$ and coupling, regular density, and $\Omega\downarrow0$ | OPEN |
+| Local first cumulant is at least $U\Omega^2/(1200\tau^3)$ | Open three-site Holstein path, $t,U>0$, $0<\Omega\le\tau\le t/4$, both endpoints at $\delta/2$ and middle at $-\delta/2+2t^2/\delta$, with $\delta=4\tau$ | PROVED; not a bound on pair decay |
+| $k_BT_{\rm pair}\le1024(\lvert t\rvert+G_b)$ | Hubbard-Holstein-SSH on square tori $L\ge4$; real $t,g,U_0,g_0,\mu$, $K>0$, $\beta,\Omega_b,\Omega_0>0$, with $G_b=g^2/K$ and $\beta(\lvert t\rvert+G_b)\le2^{-10}$. The same bound holds in thermodynamic canonical limits at interior density or balanced interior spin densities. | PROVED; constants CERTIFIED |
+
+**Read:** [Readable working PDF](paper/main.pdf), 32 pages, 317,253 bytes.
+SHA-256: `bf62effc491d58c7872636d021d1e552b298d535cd77f60b3e6c1e7b7dfd2b13`.
+The DOIs below identify the historical `v1.2.0` deposits, not this PDF.
+See [BUILD.md](BUILD.md#local-readable-working-copy) for the archive build.
+
 Research record: [Method obstructions to linear-in-frequency pairing ceilings in electron-phonon models](https://supermatics.io/research/linear-pairing-ceiling-obstructions).
 
 Davis Rens  
 SuperMatics Inc.  
 [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)  
-Version 1.2.0
+Deposited version: 1.2.0
 
 Paper DOI: <https://doi.org/10.5281/zenodo.24410350>  
 Replay supplement DOI: <https://doi.org/10.5281/zenodo.24410349>  
@@ -12,7 +28,7 @@ Version 1.1.0: <https://doi.org/10.5281/zenodo.24409383> (paper), <https://doi.o
 Version 1.0.0: <https://doi.org/10.5281/zenodo.24408871> (paper), <https://doi.org/10.5281/zenodo.24408875> (supplement)  
 Source: <https://github.com/SuperMatics-Inc/linear-pairing-ceiling-obstructions>
 
-This repository accompanies the preprint *Method obstructions to linear-in-frequency pairing ceilings in electron-phonon models: integrated cumulants, positive determinants, and the vanishing effective attraction*. The manuscript source and bibliography are in `paper/`. The statement-to-source map is `CLAIMS.md`, and the build record is `BUILD.md`. The proof and replay records are grouped in `records/` as `static-mode`, `annealed-static`, `linear-fresh`, `puressh` and `uniform-ssh`, matching the obstruction groups and the surviving ceilings of the paper. `MANIFEST.sha256` pins every file in this repository except itself. `ADMITTED.sha256` records the accepted bytes of the shipped files.
+This repository accompanies the preprint *Method obstructions to linear-in-frequency pairing ceilings in electron-phonon models: integrated cumulants, positive determinants, and the vanishing effective attraction*. The manuscript source and bibliography are in `paper/`. The statement-to-source map is `CLAIMS.md`, and the build record is `BUILD.md`. The proof and replay records are grouped in `records/` as `static-mode`, `annealed-static`, `linear-fresh`, `puressh` and `uniform-ssh`, matching the obstruction groups and the surviving ceilings. `MANIFEST.sha256` pins every tracked file except itself. `ADMITTED.sha256` pins the historical release, not the current tree.
 
 Version 1.2.0 brings the third version of the paper. It adds the annealed-static section: averaging the static phonon field over its exact interacting marginal removes the `tau^{-3}` resonance divergence of the first dynamic cumulant on square tori, and the section also records that neither candidate reflection kernel is reflection positive where a chessboard factorization would be applied, together with the arithmetic of the gapped corridor. Every statement of version 1.1.0 is left intact.
 
@@ -24,24 +40,28 @@ The paper asks whether the pair-ordering temperature of a Holstein or bond-SSH e
 
 Four exact obstructions restrict which proof methods can reach such a bound.
 
-*Fixed static fields.* For the Holstein model with arbitrary real static site fields, the exact first coefficient of the local dynamic cumulant, with the dynamic Gaussian already integrated out, is at least `U Omega^2/(1200 tau^3)` on an open three-site path for `0 < Omega <= tau <= t/4`, and at least `U Omega^2/(2400 tau^3)` on every square torus of side at least four with a finite static barrier.
+*Fixed static fields.* The Holstein model allows arbitrary real static site fields. On the tuned open three-site profile in the table, the first local dynamic cumulant is at least `U Omega^2/(1200 tau^3)` at both endpoints. Embed the profile at `(0,0),(0,1),(0,2)` on a square torus of side at least four, using the same sufficiently large finite field everywhere else without modifying the hopping. At `(0,0)` the lower bound is `U Omega^2/(2400 tau^3)`.
 
-*Annealed static field.* On the square torus, with `0 < kappa <= U/4`, `0 <= t <= kappa/64` and `sqrt(252) Omega <= tau <= U/64`, the average of that first cumulant over the exact interacting static-field marginal is at most `(62/675 U/kappa + 12) Omega^2/tau^2`, which at `kappa = U/4` becomes `8348/675 Omega^2/tau^2 < (25/2) Omega^2/tau^2`; along a ray `tau = C Omega` with `C >= sqrt(252)` it is below `8348/(675 C^2)`, with limsup at most `248/(675 C^2)` at `kappa = U/4`. So the annealed route does remove the resonance divergence at the level of the first cumulant. What blocks it is everything above that level: on the two-site dimer the direct reflection kernel has a negative `2 x 2` minor and on the four-site zero-flux ring the single-spin and two-spin particle-hole kernels have negative principal minors, while the dimer particle-hole control of the same size is positive; the separating-contour and gapped-corridor syntheses are recorded as HEURISTIC and carry no theorem status. The gapped corridor itself is arithmetic: `2^27 t^2/U <= 2^19 t` and `min(2^10 t, 2^27 t^2/U) <= 2^10 t` under the same hypotheses, which force `t <= U/256`.
+*Annealed static field.* On the square torus, with `0 < kappa <= U/4`, `0 <= t <= kappa/64` and `sqrt(252) Omega <= tau <= U/64`, the average of that first cumulant over the exact interacting static-field marginal is at most `(62/675 U/kappa + 12) Omega^2/tau^2`, which at `kappa = U/4` becomes `8348/675 Omega^2/tau^2 < (25/2) Omega^2/tau^2`; along a ray `tau = C Omega` with `C >= sqrt(252)` it is at most `8348/(675 C^2)`, with limsup at most `248/(675 C^2)` at `kappa = U/4`. This removes the divergence of the first cumulant, but does not yield a spatial-decay estimate. The direct reflection kernel has a negative `2 x 2` minor on the dimer; on the zero-flux four-site ring, the tested single-spin and two-spin particle-hole kernels have negative principal minors. The particle-hole dimer kernel and its square are positive semidefinite. The separating-contour and gapped-corridor syntheses are HEURISTIC, not theorems. The corridor arithmetic gives `2^27 t^2/U <= 2^19 t` and `min(2^10 t, 2^27 t^2/U) <= 2^10 t` under `0 < kappa <= U/4` and `0 <= t <= kappa/64`, which force `t <= U/256`.
 
 *A positive determinant.* On a two-slice history the fermion determinant exceeds one, all monodromy eigenvalues are positive, and the conditional impurity Green function still grows as `B^2/(2 v^2)`, with an interval-certified fixture at `B = 6`, `v = 1/2` giving `det(1+U) > 15` and `|G(1,0)_00| > 52.89`.
 
-*Vanishing attraction.* At `U_eff = 0` the three route obstructions of the bond-SSH record hold: no instantaneous atomic pairing gap on the four-site ring, a non-terminating bond Lang-Firsov expansion, and algebraic decay at vanishing coupling.
+*Pure bond-SSH.* With `U_0 = g_0 = 0`, the paper shows no instantaneous atomic pairing gap on the four-site ring at half filling and `t = mu = 0` in the antiadiabatic limit, nontermination of the bond Lang-Firsov expansion for `g != 0`, and an algebraic free-fermion tail on the stated ray after taking the thermodynamic and then the zero-temperature limit at `g = mu = 0`, `t > 0`, and half filling.
 
-One case survives, and it is uniform in the interaction: for the Hubbard-Holstein-SSH model at every real effective on-site interaction `U_eff` with `beta|t| + beta G_b <= 2^-10`, the pair correlator is at most `(341/103)(32/341)^d` uniformly in `U_eff`, the phonon frequencies, the chemical potential and the density, so `k_B T_pair <= 1024(|t| + G_b)`, and the same bound holds canonically at fixed particle number. Combined with strong-coupling bounds this yields explicit minimum ceilings for `U_eff < 0` at all densities and for `U_eff > 0` at half filling and in two dilute windows, while exact dimer calculations show that neither `chi_pair` nor the off-diagonal pair correlator is monotone non-increasing in the repulsive interaction `U_0 >= 0`.
+In the high-temperature regime in the table, the pair correlator is at most `(341/103)(32/341)^d` for distinct sites, uniformly in the effective on-site interaction, both phonon frequencies, chemical potential and density. The canonical result applies to interior thermodynamic limits. Strong-coupling bounds give explicit minimum ceilings for `U_eff < 0` at all densities and for `U_eff > 0` at half filling, with further decay bounds in the stated dilute windows. Certified grand-canonical dimer comparisons refute non-increase in repulsive `U_0` for susceptibility and the off-diagonal correlator in the centered convention, and for the off-diagonal correlator in the uncentered convention.
 
 The obstructions, the annealed first-cumulant bound and the gapped-corridor arithmetic are PROVED, the two reflection-kernel failures are PROVED computer-assisted and CERTIFIED by finite minors, and the two syntheses named above are HEURISTIC and carry no theorem status. The uniform ceiling, the canonical bound and the minimum ceilings are PROVED, with their rational constants CERTIFIED by outward-rounded replay. The two-site dimer refutation is CERTIFIED by exact rational and interval computation; the finite `C_4`, `N = 4` statement is NUMERICAL and is not part of any proof.
 
 The bounds are on the model quantities `T_pair` and `T_lin`. They are not bounds on a measured transition temperature, they confirm no superconductor, and they make no materials claim. The replays check finite algebraic statements, exact rational identities, outward-rounded intervals and finite-matrix diagnostics with guarded mutants; they do not formalize the analytic arguments, and the finite-matrix computations are numerical sanity checks that are not part of any proof.
 
+### Errata to version 1.2.0
+
+The fixed-field witness uses `delta = 4 tau`. The annealed constant `248/(675 C^2)` bounds the limsup, not the full ray. A source partition function is zero-free; its log density is analytic, not asserted to be zero-free. The Mott-edge calculation obstructs the atomic-gap expansion, not the proposed bound itself. The canonical `C_4` comparison is numerical and off-diagonal only. Bond Lang-Firsov nontermination and the diverging thermal scale require nonzero bond coupling. See [the statement audit](CHANGES-READABLE.md) for exact changes.
+
 ## Records
 
 | Record | Directory | Contents |
-|---|---|---|
+| :-- | :-- | :-- |
 | `static-mode` | `records/static-mode/` | Exact first dynamic cumulant in the Holstein model with arbitrary real static site fields: the three-site resonance witness, its square-torus embedding, exact rational constant guards, and numerical covariance and Hessian diagnostics. |
 | `annealed-static` | `records/annealed-static/` | Annealed static field: defect rarity, the gapped expansion, the adaptive buffer, the annealed first-cumulant bound and its rational constants, the reflection-kernel minors of the dimer and of the four-site ring, the separating-contour synthesis, and the gapped corridor. |
 | `linear-fresh` | `records/linear-fresh/` | Interacting nonzero-Matsubara sum rule, the two-slice conditional amplification witness, its interval-certified fixture, the finite-matrix Ward and Schur algebra with the auxiliary-series enclosure, and two static dimer anchors. |
