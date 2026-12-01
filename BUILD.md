@@ -111,8 +111,8 @@ in `CLAIMS.md`.
 ## Local readable working copy
 
 The tracked `paper/main.pdf` is built from a clean Git archive. It has 34 pages
-and 342,611 bytes. Its SHA-256 is
-`705369f2e26f0ad521fa8bd2fec5b39cafb4de054c7307546da38d8176156ace`.
+and 348,409 bytes. Its SHA-256 is
+`7b74a5867644cacad082a296bc941d606aeb3a1d18e21ef4bfbdb74e22bd5e1d`.
 The `v1.2.0` manuscript had 29 pages. Its deposit and admission pins are unchanged.
 
 From the repository root, with Tectonic 0.17.0 on `PATH`, extract a separate

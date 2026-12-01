@@ -216,7 +216,7 @@ $\sqrt{252}\,\Omega\le\tau\le U/64$, averaging over the exact interacting
 static marginal $P_s$ bounds the first coefficient by a constant times
 $\Omega^2/\tau^2$, uniformly in volume. This is not a spatial-decay estimate.
 The direct reflection kernel fails on the dimer; the tested particle-hole
-kernels fail on the zero-flux four-site ring, but the particle-hole dimer
+kernels fail on the zero-flux four-site ring $C_4$, but the particle-hole dimer
 control is positive. The contour and corridor syntheses do not exclude the
 annealed route (Appendix~\ref{sec:annealed}).
 \item A positive fermion determinant and positive monodromy eigenvalues do
@@ -232,7 +232,8 @@ bounds sharpen this for $\Ueff<0$ and at half filling for $\Ueff>0$. The
 grand-canonical dimer comparisons refute monotonicity in $U_0\ge0$ for the stated
 observables and conventions. Three further results concern only pure bond-SSH
 ($U_0=g_0=0$):
-there is no phonon-induced instantaneous atomic gap in the stated ring example;
+on $C_4$ the instantaneous energy minima agree in the sectors with no singly
+occupied sites and with at least one;
 adjacent-bond hopping commutators have norm $2$; and the free-fermion tail
 rules out hopping-independent exponential constants from a condition on
 $\beta G_b$ alone. In the commutator argument, nontermination of the bond
@@ -421,11 +422,10 @@ with a controlled Born-Oppenheimer error expansion in $\Omega/t$. A finite dimer
 pair-order transition, and a crossover defined from a single observable cannot be
 relabelled $\Tpair$.
 \item \emph{Reflection and infrared arguments.} The free optical covariance carries no
-momentum-dependent stiffness, and no reflection kernel written here is reflection
-positive on the geometries where a chessboard factorization would be used
-(Theorem~\ref{thm:rp}). A balanced canonical sector, or a particle-hole modified
-reflection, would need a kernel and a positivity proof of its own. A free Debye-Waller average cannot be factored
-out of an interacting Lang-Firsov trace.
+momentum-dependent stiffness. The direct dimer test and the particle-hole $C_4$ tests
+in Theorem~\ref{thm:rp} fail on their stated fields and cuts. These tests do not rule out
+other reflections, restricted field domains or a balanced canonical formulation.
+A free Debye-Waller average cannot be factored out of an interacting Lang-Firsov trace.
 \item \emph{Intermediate and low-temperature regimes beyond the high-temperature and
 strong-coupling ceilings.} Theorems~\ref{thm:gc} and~\ref{thm:canon} stop at
 $\beta|t|+\beta\Gb=2^{-10}$. In pure bond-SSH, Theorem~\ref{thm:routes}(iii) and the
@@ -709,7 +709,7 @@ Annealed first coefficient & For spinful Holstein on nearest-neighbour square to
 $\mathbb E_{P_s}[a_x(W)]\le\frac{U\Omega^2}{24\tau^2}[\frac{496}{225\kappa}+\frac{2R^2+2R+1}{2\tau}e^{-U/(48\tau)}]< (\frac{62U}{675\kappa}+12)\frac{\Omega^2}{\tau^2}$.
 At $\kappa=U/4$ (so $t\le U/256$), the bound is $8348\Omega^2/(675\tau^2)<(25/2)\Omega^2/\tau^2$. With this $\kappa$, on a ray $\tau=C\Omega$, $C\ge\sqrt{252}$, $\Omega\le U/(64C)$, the coefficient is strictly below $8348/(675C^2)$; its limsup as $\Omega\downarrow0$ is at most $248/(675C^2)$. & PROVED, coefficient only; Theorem~\ref{thm:annealed}. \\
 \hline
-Reflection kernels & For the spinful Holstein static determinant on a two-site dimer at $\beta=1$, every $t>0,b>0$ gives a negative direct-kernel minor on $\{-b,b\}$; at $t=2$, $b=1$ its certified interval is $[-4593.0291530660,-4593.0291530659]$. The particle-hole dimer kernel on real fields and its square are positive semidefinite for all $\beta>0,t\in\mathbb R$. On zero-flux $C_4=\{0,1,2,3\}$, use cut bonds $(0,3),(1,2)$, reflection $\vartheta(0)=3$, $\vartheta(1)=2$, and fields $(u_1,u_2,-v_2,-v_1)$ in site order. At $\beta=1,t=2$ and $u,v\in S=\{(-2,-2),(-2,-1),(-1,-1)\}$ both particle-hole $3\times3$ minors are negative; the squared kernel shares its minor with the direct kernel on those fields. & PROVED and CERTIFIED; Theorem~\ref{thm:rp}. \\
+Reflection kernels & For the spinful Holstein static determinant on a two-site dimer at $\beta=1$, every $t>0,b>0$ gives a negative direct-kernel minor on $\{-b,b\}$; at $t=2$, $b=1$ its certified interval is $[-4593.0291530660,-4593.0291530659]$. The particle-hole dimer kernel on real fields and its square are positive semidefinite for all $\beta>0,t\in\mathbb R$. On zero-flux $C_4=\{0,1,2,3\}$ use the cut $(0,3),(1,2)$ and reflection $\vartheta(0)=3$, $\vartheta(1)=2$. At $\beta=1,t=2$ both particle-hole minors on $S=\{(-2,-2),(-2,-1),(-1,-1)\}$ are negative. The squared kernel shares its minor with $[K_{\mathrm{direct}}(u,-v)]_{u,v\in S}$, with field tuple $(u_1,u_2,-v_2,-v_1)$. & PROVED and CERTIFIED; Theorem~\ref{thm:rp}. \\
 \hline
 Contours & In the spinful Holstein model on a square torus, compare keeping and cutting hopping across the interior boundary of a connected annulus of thickness $M$ separating $x$ and $y$. The static field magnitude on the annulus is bounded below by a positive gap threshold. The uncut determinant-zero examples use an induced $K_{1,3}$ with zero static field on the star, $\beta t\in\{40,100,1000\}$ and time-mean-zero histories $v$ with $\beta\|v\|_\infty<5$. The cut comparison gives a perimeter-dependent upper bound, not a lower bound on the actual trace loss. & HEURISTIC synthesis; Remark~\ref{rem:contour}. \\
 \hline
@@ -820,18 +820,16 @@ the replay suite; the inequality $8348/675<25/2$ and $248/675<1/2$ are the only
 numerical comparisons used, and both are exact.
 \end{remark}
 
-\subsection{Reflection positivity fails for both candidate kernels}
+\subsection{Reflection tests for the static determinant}
 
-The first way to promote annealed static control to spatial decay is reflection
-positivity (chessboard) factorization of the static fermion determinant kernel: one
-splits the torus into halves, writes the kernel as a Gram matrix across the
-reflection plane, and uses positive semidefiniteness of that matrix to localize pair
-correlations. The next theorem shows that both kernels one can write down for the
-spinful problem fail, and that the failure is visible in a principal minor, so it is
-not a matter of a particular factorization estimate.
+A chessboard argument needs a positive semidefinite kernel across the reflection
+cut. The direct dimer kernel fails this test on a single bond. The particle-hole
+kernels pass on the dimer but fail for the specified cut of a zero-flux four-site ring.
 
-Write $h(u,v)=-tA+\diag(u\oplus v)$ for the spinless one-particle matrix, with
-one real field on each half of a dimer and two on each half of $C_4$. Form the kernels
+Let $\vartheta$ exchange the halves $\Lambda_+$ and $\Lambda_-$ by reflection. Index
+both half-fields $u,v$ by $\Lambda_+$, so the direct one-particle matrix is
+$h(u,v)=-tA+\diag(u\oplus(v\circ\vartheta))$, where $A$ is the adjacency matrix.
+Each half-field has one real entry on the dimer and two on $C_4$. Form the kernels
 \[
 K_{\mathrm{direct}}(u,v)=\det\bigl(I+e^{-\beta h(u,v)}\bigr)^2,\qquad
 M_1(u,v)=\det\bigl(e^{\beta h(u,-v)/2}+e^{-\beta h(u,-v)/2}\bigr),
@@ -848,7 +846,7 @@ configurations.
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
 \item On the two-site dimer with $\beta=1$, every $t>0$ and every $b>0$,
 $K_{\mathrm{direct}}(b,b)K_{\mathrm{direct}}(-b,-b)<K_{\mathrm{direct}}(b,-b)^2$. At
-$t=2$ and $b\in\{1,-1\}$ the principal minor is enclosed in
+$t=2$ the principal minor on $\{-1,1\}$ is enclosed in
 \begin{equation}
 \begin{aligned}
 \det_{a,b\in\{-1,1\}}K_{\mathrm{direct}}(a,b)
@@ -867,15 +865,13 @@ M_1^{\mathrm{dimer}}(b_1,b_2)=2\cosh\frac{\beta(b_1-b_2)}{2}
 and it is positive semidefinite on $\R\times\R$, as is its Hadamard square $M_2^{\mathrm{dimer}}$.
 \item On the four-site zero-flux ring $C_4=\{0,1,2,3\}$ with the reflection
 $\vartheta(0)=3$, $\vartheta(1)=2$ across the two cut bonds $(0,3)$ and $(1,2)$, at
-$\beta=1$ and $t=2$, write $u=(u_1,u_2)$ for the field on the sites $0,1$ and
-$v=(v_1,v_2)$ for the field on the sites $2,3$ before the reflection, so that the
-one-particle matrix is
+$\beta=1$ and $t=2$, index $u=(u_1,u_2)$ and $v=(v_1,v_2)$ by the sites $0,1$
+in the first half. The signed one-particle matrix is
 \begin{equation}
-h^{C_4}(u,v)=\begin{pmatrix}u_1&-t&0&-t\\-t&u_2&-t&0\\0&-t&-v_2&-t\\-t&0&-t&-v_1\end{pmatrix},
+h^{C_4}(u,-v)=\begin{pmatrix}u_1&-t&0&-t\\-t&u_2&-t&0\\0&-t&-v_2&-t\\-t&0&-t&-v_1\end{pmatrix},
 \label{eq:c4h}
 \end{equation}
-which is the field $u\oplus(-v\circ\vartheta)$ of the dimer convention with the
-negative sign acting on the reflected half. At $\beta=1$, $t=2$ and on the
+with the negative sign on the reflected half. At $\beta=1$, $t=2$ and on the
 three-point set $S=\{(-2,-2),(-2,-1),(-1,-1)\}$, both particle-hole kernels have
 strictly negative
 $3\times3$ principal minors:
@@ -886,27 +882,26 @@ $3\times3$ principal minors:
 \end{aligned}
 \label{eq:c4fail}
 \end{equation}
-The same minor is attained by the direct kernel evaluated at \eqref{eq:c4h}: because
-$\det(e^{\beta h/2}+e^{-\beta h/2})=e^{\beta\Tr h/2}\det(I+e^{-\beta h})$ for the same
-$h$, one has $M_2(u,v)=e^{\beta(u_1+u_2-v_1-v_2)}K_{\mathrm{direct}}(u,v)$ on the pair
-$(u,v)$. The two $3\times3$ matrices on $S\times S$ are therefore diagonally similar,
-by $D(u)=e^{\beta(u_1+u_2)}$ on the left and $D(v)^{-1}$ on the right, and they have
-the same principal minor.
+For the same signed matrix $h=h^{C_4}(u,-v)$,
+$\det(e^{\beta h/2}+e^{-\beta h/2})=e^{\beta\Tr h/2}\det(I+e^{-\beta h})$.
+With $D(u)=e^{\beta(u_1+u_2)}$, this gives
+$M_2^{C_4}(u,v)=D(u)K_{\mathrm{direct}}(u,-v)D(v)^{-1}$.
+Thus $[M_2^{C_4}(u,v)]_{u,v\in S}$ and $[K_{\mathrm{direct}}(u,-v)]_{u,v\in S}$
+are diagonally similar and have the same determinant.
 \end{enumerate}
 \end{theorem}
 
 
 \begin{remark}[What the failure does and does not say]
 \label{rem:rpscope}
-Part (ii) shows that the particle-hole kernel is reflection positive on a dimer, so
-the obstruction of part (iii) is a property of cycles and not of the particle-hole
-transformation itself. Parts (i) and (iii) show that neither the direct kernel nor
-either particle-hole kernel is reflection positive on the geometries for which a
-two-dimensional chessboard factorization would be used, so any reflection positivity
-argument in this problem needs a kernel other than the three written above, together
-with its own proof. No statement here is about the possibility of some other
-factorization. Part (i) fails on a single bond, so the direct-kernel obstruction needs
-no cycle at all; only the particle-hole obstruction of part (iii) is a cycle effect.
+The particle-hole kernels are positive on a dimer. At $\beta=1$ and $t=2$,
+their negative minors persist on a bipartite square torus if the cut contains an
+induced zero-flux $C_4$ preserved by the reflection with the same two cut bonds as
+in part (iii). This uses unrestricted real half-fields so that the same exterior
+pinning is allowed in both arguments. It says nothing about longer chordless rings,
+arbitrary cuts, other reflections or restricted field domains. At $t=0$ the kernels
+factor into products of a function of $u$ and the same function of $v$.
+The direct-kernel obstruction in part (i) needs only a dimer.
 \end{remark}
 
 \subsection{Separating contours, and the collapse of the gap hypothesis}
@@ -1308,7 +1303,7 @@ address gap, transformation and spatial-decay arguments.
 \begin{resulttable}{Tests of monotonicity and pure bond-SSH proof routes.}{\label{tab:limits}}
 Repulsive monotonicity & A two-site Hubbard dimer with $t=1,g=g_0=0$ refutes non-increasing dependence on $U_0\ge0$ at fixed parameters: in the centered convention at $\beta=2,\mu=-3$, both $\chi_{\pair}$ and off-diagonal magnitude increase by factors greater than $25$ from $U_0=0$ to $4$; $U_0=8$ is a further numerical susceptibility check. In the uncentered convention at $\beta=1/2,\mu=5$, the $0$-to-$4$ comparison increases the off-diagonal magnitude by a factor greater than $4.1$. In the canonical Hubbard model on $C_4$, $N=4,t=1,g=g_0=0,\beta=5$, the $0$-to-$1$ comparison increases the magnitude between opposite sites numerically, independent of chemical potential and scalar convention. & Dimer refutation CERTIFIED; further $U_0=8$ and canonical $C_4$ checks NUMERICAL; Proposition~\ref{prop:nonmonotone}. \\
 \hline
-Pure bond-SSH routes & In pure bond-SSH ($U_0=g_0=0$): (i) at $t=0,\mu=0$, on $C_4$ at half filling $N=4$, the antiadiabatic instantaneous Hamiltonian has no phonon-induced gap; (ii) adjacent bonds sharing a site have hopping commutator norm $2$; for $g\ne0$ the bond Lang-Firsov series does not terminate and its thermal root-mean-square momentum scale diverges as $\Omega\downarrow0$ at fixed $\beta,t,g,K$; (iii) on nearest-neighbour square tori $L\ge4$ at $g=0,\mu=0,t>0$ and half filling, along $r_m=(m,m-1)$ with $d_m=2m-1$, the ordered limits $L\to\infty$ then $\beta t\to\infty$ give pair decay $4/(\pi^4d_m^2)$. For every $A>0$ and $q\in(0,1)$ there are $m$, $\beta t$ and a torus side $L\ge4$ giving a correlator larger than $Aq^{d_m}$. Thus a condition on $\beta G_b$ alone cannot give hopping-independent exponential constants. & PROVED; Theorem~\ref{thm:routes}. \\
+Pure bond-SSH routes & In pure bond-SSH ($U_0=g_0=0$): (i) at $t=\mu=0$ on the four-site ring $C_4$ with $N=4$, the antiadiabatic $H_{\mathrm{eff}}^{\mathrm{inst}}=-(g^2/2K)\sum_b T_b^2$ at fixed $g,K$ has equal minima $-6g^2/K$ in $N_{\mathrm{odd}}=0$ and $N_{\mathrm{odd}}>0$, where $N_{\mathrm{odd}}$ counts singly occupied sites; (ii) adjacent bonds have hopping commutator norm $2$; for $g\ne0$ the bond Lang-Firsov series does not terminate and its thermal root-mean-square momentum scale diverges as $\Omega\downarrow0$ at fixed $\beta,t,g,K$; (iii) with $g=\mu=0,t>0$ on even nearest-neighbour square tori $L\ge4$ at grand-canonical half filling, the limits $L\to\infty$ then $\beta t\to\infty$ give $4/(\pi^4d_m^2)$ along $r_m=(m,m-1)$, $d_m=2m-1$. For every $A>0$ and $q\in(0,1)$ there are $m\ge1$, $\beta t$ and an even $L\ge\max(4,2m)$ giving a correlator larger than $Aq^{d_m}$. A condition on $\beta G_b$ alone cannot give hopping-independent exponential constants. & PROVED; Theorem~\ref{thm:routes}. \\
 \end{resulttable}
 
 \begin{proposition}[Refutation of monotonicity in repulsive $U_0\ge0$]
@@ -1362,22 +1357,22 @@ $U_0=0$ to $0.040148$ at $U_0=1$.
 \label{thm:routes}
 The following three statements hold for the pure bond-SSH model.
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
-\item \emph{No phonon-induced instantaneous atomic gap.} Complete the square in each
-bond oscillator at $t=0$, $\mu=0$:
-$H_{\mathrm{ph},b}+gX_bT_b=\frac{P_b^2}{2M}+\frac{K}{2}(X_b+\frac{g}{K}T_b)^2
--\frac{g^2}{2K}T_b^2$, so the antiadiabatic limit is
-$H^{\mathrm{inst}}_{\mathrm{eff}}=-\frac{g^2}{2K}\sum_bT_b^2$ exactly. On the
-four-site ring $C_4$ at half filling $N=4$ this operator conserves
-$(N_\uparrow,N_\downarrow)$ and every local parity $(-1)^{n_x}$, hence $N_{\mathrm{odd}}$.
+\item \emph{Equal sector minima on the four-site ring.} At $t=\mu=0$, the
+antiadiabatic limit $\Omega\to\infty$ at fixed $g,K$ gives
+$H^{\mathrm{inst}}_{\mathrm{eff}}=-\frac{g^2}{2K}\sum_bT_b^2$ after subtracting the
+phonon zero-point energy.
+On the four-site ring $C_4$ at half filling $N=4$ this operator conserves
+$(N_\uparrow,N_\downarrow)$ and every local parity $(-1)^{n_x}$, hence the count
+$N_{\mathrm{odd}}$ of singly occupied sites.
 With $\Sigma_4=\sum_{b\in\mathcal{E}_{C_4}}T_b^2$, one has
 $\spec(\Sigma_4|_{N_{\mathrm{odd}}=0})=\{0,4,4,4,8,12\}$ and
-$\max\spec(\Sigma_4|_{N_{\mathrm{odd}}>0})=12$ as well, so
+$\max\spec(\Sigma_4|_{N_{\mathrm{odd}}>0})=12$ as well. Consequently
 $\min\spec(H^{\mathrm{inst}}_{\mathrm{eff}})_{N_{\mathrm{odd}}=0}=
-\min\spec(H^{\mathrm{inst}}_{\mathrm{eff}})_{N_{\mathrm{odd}}>0}=-6g^2/K$ and the
-phonon-induced gap
-$\Delta_{\mathrm{eff}}=0$.
-\item \emph{Non-terminating bond Lang-Firsov expansion.} For bonds
-$b=\{x,y\}$, $b'=\{y,z\}$ sharing the vertex $y$,
+\min\spec(H^{\mathrm{inst}}_{\mathrm{eff}})_{N_{\mathrm{odd}}>0}=-6g^2/K$, so the
+difference $\Delta_{\mathrm{eff}}$ of the two sector minima is zero.
+\item \emph{Non-terminating bond Lang-Firsov expansion.} Write
+$V_t=-t\sum_bT_b$ and $V_g=g\sum_bX_bT_b$ as in \eqref{eq:Hssh}.
+For distinct bonds $b=\{x,y\}$, $b'=\{y,z\}$ sharing the vertex $y$,
 \begin{equation}
 [T_b,T_{b'}]=\sum_{\sigma}\left(c_{x\sigma}^\dagger c_{z\sigma}
 -c_{z\sigma}^\dagger c_{x\sigma}\right)\ne0,\qquad
@@ -1394,9 +1389,10 @@ at fixed $\beta,t,g,K$ with $g\ne0$. At first order,
 $[S,V_t]=i(gt/K)\sum_{b,b'}P_b[T_b,T_{b'}]$ and
 $[S,V_g]=-\frac{g^2}{K}\sum_bT_b^2-i\frac{g^2}{K}\sum_{b\ne b'}P_bX_{b'}[T_b,T_{b'}]$.
 \item \emph{Hopping-uniform exponential clustering is impossible.} At $g=0$,
-$\mu=0$, $t>0$ and half filling, $\langle\Delta_0^\dagger\Delta_r\rangle=G(r)^2$ with
-$G$ the free-fermion correlator. Along the staircase ray $r_m=(m,m-1)$ of graph
-distance $d_m=2m-1$,
+$\mu=0$ and $t>0$ on even square tori, the grand-canonical state is at half filling
+and $\langle\Delta_0^\dagger\Delta_r\rangle=G(r)^2$ with $G$ the free-fermion
+correlator. Along the staircase ray $r_m=(m,m-1)$, $m\ge1$, the torus distance is
+$d_m=2m-1$ once $L\ge2m$. Taking $L\to\infty$ through even sides gives
 \begin{equation}
 \lim_{\beta t\to\infty}\lim_{L\to\infty}G(r_m)
 =\frac{(-1)^{m-1}2}{\pi^2(2m-1)},\qquad
@@ -1404,7 +1400,8 @@ distance $d_m=2m-1$,
 \langle\Delta_0^\dagger\Delta_{r_m}\rangle=\frac{4}{\pi^4d_m^2}.
 \label{eq:staircase}
 \end{equation}
-Hence for every $A>0$ and $q\in(0,1)$ there are $m$, $\beta t$ and $L\ge4$ with
+Hence for every $A>0$ and $q\in(0,1)$ there are $m$, $\beta t$ and an even
+$L\ge\max(4,2m)$ with
 $|\langle\Delta_0^\dagger\Delta_{r_m}\rangle|>Aq^{d_m}$: no exponential clustering
 bound with hopping-independent constants can follow from a condition on $\beta\Gb$
 alone.
@@ -1413,9 +1410,11 @@ alone.
 
 
 \begin{remark}
-Item (i) says that the antiadiabatic bond model has no instantaneous two-body operator
-separating paired from unpaired sectors on the smallest allowed torus, so an argument
-that first takes $\Omega\to\infty$ and then uses an atomic gap cannot be correct.
+In item (i), the instantaneous operator $-\frac{g^2}{2K}\sum_bT_b^2$ at $t=\mu=0$
+and $N=4$ has equal minima in $N_{\mathrm{odd}}=0$ and $N_{\mathrm{odd}}>0$.
+The four-site ring is a separate fixture, not a square torus of side $L\ge4$.
+The equality concerns these sector minima, not the excitation gap above the ground
+eigenspace or other instantaneous operators.
 Item (ii) says that at $g\ne0$ a bond Lang-Firsov transformation is not a finite-order
 device for Peierls coupling, in contrast with the site coupling of \eqref{eq:H} where the transformation acts diagonally. Item (iii) is a statement about what a condition on
 $\beta\Gb$ alone can imply: the algebraic free-fermion tail is invisible to the
